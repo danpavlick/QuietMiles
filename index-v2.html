@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuietMiles — Curated Screen-Free Travel Gear for Ages 1–5</title>
+  <meta name="description" content="A parent-curated edit of compact, mess-free, screen-free travel toys and essentials for flights and road trips with toddlers ages 1–5." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            oat: '#F9F6F1',
+            sand: '#EFEAE1',
+            stoneBorder: '#E5DFD5',
+            ink: '#1C1B19',
+            muted: '#635E56',
+            sage: {
+              DEFAULT: '#2D4739',
+              dark: '#21362B',
+              soft: '#EBF0EC',
+            },
+            clay: {
+              DEFAULT: '#B86643',
+              soft: '#F6EAE4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F9F6F1; color: #1C1B19; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage-soft selection:text-sage">
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-30 bg-oat/90 backdrop-blur-md border-b border-stoneBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-7 h-7 rounded-full bg-sage text-oat flex items-center justify-center font-serif text-sm font-semibold tracking-tight group-hover:bg-sage-dark transition">Q</span>
+        <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-ink">QuietMiles</span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="toggle-saved-btn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-stoneBorder bg-white text-ink hover:border-sage/40 transition shadow-sm">
+          <svg class="w-4 h-4 text-clay" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span>Packing List</span>
+          <span id="saved-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-sand text-ink text-[11px] font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Editorial Hero -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-10">
+    <div class="max-w-2xl">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-3">
+        The Screen-Free Travel Edit · Ages 1–5
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.1] mb-4">
+        Calm flights. Quiet drives. <span class="italic text-sage">Zero screens.</span>
+      </h1>
+      <p class="text-sm sm:text-base text-muted leading-relaxed mb-5">
+        A parent-curated collection of compact, mess-free toys and clever travel essentials that actually hold a toddler’s attention—without cluttering your carry-on.
+      </p>
+
+      <!-- Editorial Disclosure (Clear, High-Contrast, Amazon & FTC Compliant) -->
+      <div class="inline-flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-sand/70 border border-stoneBorder text-xs text-muted leading-relaxed">
+        <svg class="w-4 h-4 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p>
+          <strong class="font-semibold text-ink">Reader Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Every item below is independently selected; clicking our paid links earns us a small commission.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- Filter & Search Bar -->
+    <section aria-label="Filter travel gear" class="bg-white rounded-2xl border border-stoneBorder p-4 sm:p-5 shadow-[0_2px_12px_rgba(28,27,25,0.03)] mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
+        <!-- Search -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search coloring, snacks, quiet play, magnetic..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-oat/70 rounded-xl border border-stoneBorder text-ink placeholder:text-muted/70 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sage/20 focus:border-sage transition"
+          />
+        </div>
+
+        <!-- Pill Filters -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+          <!-- Age Filter -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Age</span>
+            <div class="inline-flex p-1 rounded-full bg-oat border border-stoneBorder" id="age-filters">
+              <button data-age="all" class="age-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition">All</button>
+              <button data-age="1-2" class="age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">1–2 yrs</button>
+              <button data-age="3-5" class="age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">3–5 yrs</button>
+            </div>
+          </div>
+
+          <!-- Trip Filter -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Trip</span>
+            <div class="inline-flex p-1 rounded-full bg-oat border border-stoneBorder" id="mode-filters">
+              <button data-mode="all" class="mode-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition">All</button>
+              <button data-mode="plane" class="mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">Flights</button>
+              <button data-mode="car" class="mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">Road Trips</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Status & Packing List Bar -->
+      <div class="mt-4 pt-3.5 border-t border-stoneBorder/70 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <div class="flex items-center gap-2">
+          <span>Showing <strong id="item-count" class="text-ink font-semibold">16</strong> curated essentials</span>
+          <span id="saved-view-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-clay-soft text-clay font-medium">
+            Viewing Packing List
+            <button id="exit-saved-view" class="hover:underline font-bold ml-1">&times;</button>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="copy-list-btn" class="hidden inline-flex items-center gap-1.5 text-sage font-semibold hover:underline">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-list-text">Copy Packing List</span>
+          </button>
+          <button id="reset-filters-btn" class="hidden text-muted hover:text-ink underline">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-stoneBorder p-12 text-center">
+      <p class="font-serif text-xl text-ink mb-2">No essentials match that filter</p>
+      <p id="empty-state-msg" class="text-sm text-muted mb-5">Try clearing your search or switching back to all ages.</p>
+      <button id="empty-reset-btn" class="px-5 py-2.5 rounded-full bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">
+        Show All 16 Picks
+      </button>
+    </div>
+
+    <!-- Editorial Note (Adds Original Value & Parent Trust) -->
+    <section class="mt-16 bg-white rounded-2xl border border-stoneBorder p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-clay mb-2">Our Packing Rule</p>
+        <h2 class="font-serif text-2xl font-medium text-ink leading-snug">Why fewer, better toys win every trip.</h2>
+      </div>
+      <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-muted leading-relaxed">
+        <div>
+          <h3 class="font-semibold text-ink mb-1">1. The "One-Out" Trick</h3>
+          <p>Hand over a single new or forgotten item every 30 minutes instead of dumping the whole backpack at once. Novelty buys twice as much quiet time as quantity.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-ink mb-1">2. Zero-Roll, Zero-Mess Filter</h3>
+          <p>Everything on QuietMiles is vetted to avoid tiny loose parts, rolling crayons, or loud batteries—so you aren't diving under row 14 mid-flight.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stoneBorder bg-sand/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-muted">
+      <div class="max-w-xl space-y-2">
+        <p class="font-serif text-base text-ink font-medium">QuietMiles</p>
+        <p class="leading-relaxed">
+          <strong class="text-ink font-semibold">Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Product availability and pricing are subject to change on Amazon. QuietMiles is an independent resource created for parents and adult caregivers.
+        </p>
+      </div>
+      <div class="flex items-center gap-5 shrink-0">
+        <button id="open-privacy" class="underline underline-offset-4 hover:text-ink transition">Privacy Policy</button>
+        <span class="text-muted/60">&copy; <span id="year"></span> QuietMiles</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacy-modal" class="fixed inset-0 bg-ink/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl border border-stoneBorder max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif text-2xl font-medium text-ink">Privacy Policy</h2>
+        <button id="close-privacy" class="w-8 h-8 rounded-full hover:bg-sand flex items-center justify-center text-muted hover:text-ink transition text-lg">&times;</button>
+      </div>
+      <div class="text-xs text-muted space-y-3.5 leading-relaxed">
+        <p><strong class="text-ink">Last Updated:</strong> December 2026</p>
+        <p>QuietMiles is an informational curation guide designed exclusively for parents and adult caregivers. We do not require accounts, logins, or newsletter sign-ups, and we do not knowingly collect personal information from children under 13.</p>
+        <p><strong class="text-ink">Affiliate Links &amp; Third-Party Cookies:</strong> QuietMiles participates in the Amazon Services LLC Associates Program. When you click a paid link to Amazon, Amazon may place cookies on your browser to track qualifying purchases in accordance with Amazon’s Privacy Notice.</p>
+        <p><strong class="text-ink">Local Packing List Storage:</strong> Your saved Packing List items are stored locally on your own device using browser storage (<code class="text-ink">localStorage</code>) and are never sent to our servers.</p>
+        <p><strong class="text-ink">External Sites:</strong> Once you leave QuietMiles via an outbound link, we are not responsible for the privacy practices or content of third-party websites.</p>
+      </div>
+      <button id="close-privacy-btn" class="mt-6 w-full bg-sage hover:bg-sage-dark text-white font-semibold text-xs py-3 rounded-full transition">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STEP 1: PASTE YOUR AMAZON ASSOCIATES STORE ID HERE ONCE APPROVED
+    // =========================================================================
+    const AFFILIATE_TAG = "yourtag-20";
+
+    // =========================================================================
+    // STEP 2: CURATED TRAVEL GEAR DATASET
+    // Tip: Once you have SiteStripe, add `url: "https://amzn.to/..."` to any
+    // item below to link directly to the exact product listing.
+    // =========================================================================
+    const products = [
+      {
+        id: "water-wow",
+        title: "Melissa & Doug Water Wow! Activity Pad",
+        category: "Mess-Free Coloring",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        editorsPick: true,
+        carryOnNote: "Fits in any diaper bag pocket",
+        why: "A refillable water brush reveals hidden colors on chunky spiral boards, then dries clear in 10 minutes for endless reuse—zero ink on tray tables or clothes.",
+        query: "Melissa+Doug+Water+Wow+Reusable+Water+Reveal"
+      },
+      {
+        id: "snack-spinner",
+        title: "GoBe Kids Spinning Snack Container",
+        category: "Snack & Play",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        editorsPick: true,
+        carryOnNote: "5 spill-resistant compartments",
+        why: "Turns puffs, berries, and pretzels into a push-button novelty game. Easily buys 25 quiet minutes during boarding or tarmac delays without crumbs everywhere.",
+        query: "GoBe+Kids+Snack+Spinner+Container"
+      },
+      {
+        id: "suction-spinners",
+        title: "Silicone Suction Cup Window Spinners",
+        category: "Takeoff Distraction",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        editorsPick: true,
+        carryOnNote: "Sticks to windows & trays",
+        why: "Soft, food-grade silicone spinners that suction straight to airplane windows or car glass. A lifesaver when 1-year-olds have to stay buckled during takeoff.",
+        query: "Silicone+Suction+Cup+Spinner+Toys+Toddler+Travel"
+      },
+      {
+        id: "lcd-doodle",
+        title: "8.5-Inch LCD Writing & Doodle Tablet",
+        category: "Ultra-Thin Drawing",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        editorsPick: true,
+        carryOnNote: "Under 4 oz · Attached stylus",
+        why: "Wafer-thin drawing pad with a lock switch and one-tap erase button. Replaces a bulky coloring book and a dozen rolling crayons in one sleek sleeve.",
+        query: "LCD+Writing+Tablet+Kids+8.5+Inch+Travel"
+      },
+      {
+        id: "felt-busy-board",
+        title: "Montessori Felt & Buckle Quiet Book",
+        category: "Quiet Fine Motor",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Soft felt · Zero clatter",
+        why: "Zippers, snaps, and buckles built into a lightweight foldable felt tote. Unlike wooden boards, it makes zero noise when dropped on an airplane floor.",
+        query: "Montessori+Felt+Busy+Board+Toddler+Travel"
+      },
+      {
+        id: "puffy-stickers",
+        title: "Reusable Puffy Sticker Play Folder",
+        category: "Imaginative Play",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Folds completely flat",
+        why: "Opens like a slim cardstock book with 40+ thick, peel-and-reposition stickers that little fingers can manage independently without ripping.",
+        query: "Melissa+Doug+Reusable+Puffy+Sticker+Play+Set"
+      },
+      {
+        id: "magnetic-tangram",
+        title: "Magnetic Travel Tangram Puzzle Book",
+        category: "No Lost Pieces",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Strong magnetic backing",
+        why: "Geometric puzzle pieces stay firmly anchored to the fold-out board even through bumpy turbulence or winding highway exits.",
+        query: "Magnetic+Travel+Tangram+Puzzle+Book+Kids"
+      },
+      {
+        id: "indestructibles",
+        title: "Indestructibles Rip-Proof Toddler Books",
+        category: "Lightweight Reading",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Washable & paper-thin",
+        why: "Chew-proof, tear-proof, and thinner than a magazine—you can pack five full storybooks in the exact space of one heavy board book.",
+        query: "Indestructibles+Books+Set+Toddler"
+      },
+      {
+        id: "color-wonder",
+        title: "Crayola Color Wonder Mess-Free Kit",
+        category: "Zero-Stain Art",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Clear ink markers",
+        why: "Special clear markers only show color on the included travel pad—completely invisible on skin, car upholstery, and white shirts.",
+        query: "Crayola+Color+Wonder+Mess+Free+Travel+Set"
+      },
+      {
+        id: "wikki-stix",
+        title: "Wikki Stix Traveler Sculpting Set",
+        category: "Tactile Building",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Compact hard case",
+        why: "Soft wax-coated yarn sticks that bend, twist, and stick together into 3D shapes with zero crumbs, drying out, or sticky residue.",
+        query: "Wikki+Stix+Traveler+Play+Set"
+      },
+      {
+        id: "buckle-buster",
+        title: "Buckle Toy 'Buster' Plush Square",
+        category: "Clip-On Comfort",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Clips to stroller or bag",
+        why: "A soft sensory pillow with six color-coded child buckles and a hidden zipper pocket—doubles as a cozy nap pillow in a car seat.",
+        query: "Buckle+Toy+Buster+Square+Toddler"
+      },
+      {
+        id: "mini-magna-doodle",
+        title: "Mini Magnetic Drawing Board (Tethered)",
+        category: "Pocket Sketch",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "String-attached pen",
+        why: "Classic magnetic sketch pad scaled down for toddler laps, with a tethered stylus so you never have to crawl under seats mid-flight.",
+        query: "Mini+Magnetic+Drawing+Board+Travel+Kids"
+      },
+      {
+        id: "silent-pop-it",
+        title: "Silicone Dimpl & Sensory Pop Board",
+        category: "Calming Sensory",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Dishwasher safe",
+        why: "Smooth, muted-tone silicone bubbles that keep restless hands busy during waiting-room stretches without annoying nearby passengers.",
+        query: "Fat+Brain+Toys+Dimpl+Sensory+Toy+Toddler"
+      },
+      {
+        id: "car-lap-tray",
+        title: "Structured Travel Lap Tray for Car Seats",
+        category: "Road Trip Setup",
+        age: ["3-5"],
+        mode: ["car"],
+        editorsPick: false,
+        carryOnNote: "Raised spill-guard walls",
+        why: "Turns any car seat into a flat play and snack desk with side pockets for markers and raised edges that stop toys from tumbling to the floor.",
+        query: "Kids+Travel+Tray+Car+Seat+Lap+Desk"
+      },
+      {
+        id: "magnetic-tin",
+        title: "Magnetic Dress-Up & Scene Play Tin",
+        category: "Self-Contained",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Tin doubles as play board",
+        why: "Illustrated story scenes with magnetic characters tucked inside a slim metal case that snaps shut in two seconds when it’s time to deplane.",
+        query: "Petit+Collage+Magnetic+Play+Tin+Travel+Kids"
+      },
+      {
+        id: "pull-string",
+        title: "Montessori Silicone Pull-String Toy",
+        category: "Tactile Motor",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        editorsPick: false,
+        carryOnNote: "Quiet resistance cords",
+        why: "Textured food-grade silicone cords pull back and forth with gentle vibration and resistance—keeps curious 1-year-olds focused in tight spaces.",
+        query: "Montessori+Pull+String+Activity+Toy+Toddler"
+      }
+    ];
+
+    // State
+    let currentAge = "all";
+    let currentMode = "all";
+    let searchQuery = "";
+    let showSavedOnly = false;
+    let savedIds = [];
+
+    try {
+      savedIds = JSON.parse(localStorage.getItem("quietmiles_saved") || "[]");
+    } catch (e) {
+      savedIds = [];
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem("quietmiles_saved", JSON.stringify(savedIds));
+      } catch (e) {}
+      updateSavedUI();
+    }
+
+    function updateSavedUI() {
+      const countEl = document.getElementById("saved-count");
+      const toggleBtn = document.getElementById("toggle-saved-btn");
+      const savedPill = document.getElementById("saved-view-pill");
+      const copyBtn = document.getElementById("copy-list-btn");
+
+      countEl.textContent = savedIds.length;
+
+      if (showSavedOnly) {
+        toggleBtn.classList.add("border-sage", "bg-sage-soft");
+        savedPill.classList.remove("hidden");
+      } else {
+        toggleBtn.classList.remove("border-sage", "bg-sage-soft");
+        savedPill.classList.add("hidden");
+      }
+
+      if (savedIds.length > 0) {
+        copyBtn.classList.remove("hidden");
+      } else {
+        copyBtn.classList.add("hidden");
+      }
+    }
+
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+      } else {
+        savedIds.push(id);
+      }
+      persistSaved();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const emptyState = document.getElementById("empty-state");
+      const emptyMsg = document.getElementById("empty-state-msg");
+      const countEl = document.getElementById("item-count");
+      const resetBtn = document.getElementById("reset-filters-btn");
+
+      const hasActiveFilters = currentAge !== "all" || currentMode !== "all" || searchQuery !== "" || showSavedOnly;
+      resetBtn.classList.toggle("hidden", !hasActiveFilters);
+
+      const filtered = products.filter(p => {
+        const ageMatch = currentAge === "all" || p.age.includes(currentAge);
+        const modeMatch = currentMode === "all" || p.mode.includes(currentMode);
+        const savedMatch = !showSavedOnly || savedIds.includes(p.id);
+        const text = `${p.title} ${p.category} ${p.why} ${p.carryOnNote}`.toLowerCase();
+        const searchMatch = !searchQuery || text.includes(searchQuery);
+        return ageMatch && modeMatch && savedMatch && searchMatch;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        emptyMsg.textContent = showSavedOnly
+          ? "Tap the bookmark icon on any toy to build your custom trip packing list."
+          : "Try clearing your search or switching back to all ages and trip types.";
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(p => {
+        const amazonUrl = p.url ? p.url : `https://www.amazon.com/s?k=${p.query}&tag=${AFFILIATE_TAG}`;
+        const isSaved = savedIds.includes(p.id);
+        const modeText = p.mode.length === 2 ? "Flights & Road Trips" : (p.mode[0] === "plane" ? "Flights" : "Road Trips");
+        const ageText = p.age.length === 2 ? "Ages 1–5" : `Ages ${p.age[0]}`;
+
+        return `
+          <article class="group bg-white rounded-2xl border border-stoneBorder p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(28,27,25,0.06)]">
+            <div>
+              <!-- Card Top Row -->
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-sage bg-sage-soft px-2.5 py-1 rounded-full">
+                    ${p.category}
+                  </span>
+                  ${p.editorsPick ? `<span class="text-[10px] font-bold uppercase tracking-[0.12em] text-clay bg-clay-soft px-2.5 py-1 rounded-full">Parent Favorite</span>` : ""}
+                </div>
+                <button
+                  type="button"
+                  onclick="toggleSave('${p.id}')"
+                  aria-label="${isSaved ? 'Remove from packing list' : 'Save to packing list'}"
+                  class="w-8 h-8 rounded-full flex items-center justify-center border transition shrink-0 ${isSaved ? 'bg-clay-soft border-clay/30 text-clay' : 'bg-oat/60 border-stoneBorder text-muted hover:text-ink hover:border-ink/30'}"
+                >
+                  <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Title & Meta -->
+              <h2 class="font-serif text-xl font-medium text-ink leading-snug mb-2 group-hover:text-sage transition">
+                ${p.title}
+              </h2>
+
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted mb-4">
+                <span class="font-medium text-ink/80">${ageText}</span>
+                <span class="text-stoneBorder">&bull;</span>
+                <span>${modeText}</span>
+                <span class="text-stoneBorder">&bull;</span>
+                <span class="italic">${p.carryOnNote}</span>
+              </div>
+
+              <!-- Original Commentary -->
+              <p class="text-sm text-muted leading-relaxed mb-6">
+                ${p.why}
+              </p>
+            </div>
+
+            <!-- CTA Footer -->
+            <div class="pt-4 border-t border-stoneBorder/60">
+              <a href="${amazonUrl}" target="_blank" rel="nofollow sponsored noopener"
+                 class="flex items-center justify-center gap-2 w-full bg-ink hover:bg-sage text-oat font-medium text-sm py-3 px-4 rounded-xl transition">
+                <span>Check Price on Amazon</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                </svg>
+              </a>
+              <p class="text-center text-[11px] text-muted mt-2">
+                Paid link · Earns a commission
+              </p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function resetAllFilters() {
+      currentAge = "all";
+      currentMode = "all";
+      searchQuery = "";
+      showSavedOnly = false;
+      document.getElementById("search-input").value = "";
+
+      document.querySelectorAll(".age-btn").forEach(b => {
+        const active = b.dataset.age === "all";
+        b.className = active
+          ? "age-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition"
+          : "age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition";
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        const active = b.dataset.mode === "all";
+        b.className = active
+          ? "mode-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition"
+          : "mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition";
+      });
+
+      updateSavedUI();
+      renderProducts();
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".age-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".age-btn").forEach(b => b.className = "age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition");
+        btn.className = "age-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition";
+        currentAge = btn.dataset.age;
+        renderProducts();
+      });
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.className = "mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition");
+        btn.className = "mode-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition";
+        currentMode = btn.dataset.mode;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    document.getElementById("toggle-saved-btn").addEventListener("click", () => {
+      showSavedOnly = !showSavedOnly;
+      updateSavedUI();
+      renderProducts();
+    });
+
+    document.getElementById("exit-saved-view").addEventListener("click", () => {
+      showSavedOnly = false;
+      updateSavedUI();
+      renderProducts();
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", resetAllFilters);
+    document.getElementById("empty-reset-btn").addEventListener("click", resetAllFilters);
+
+    document.getElementById("copy-list-btn").addEventListener("click", async () => {
+      const savedItems = products.filter(p => savedIds.includes(p.id));
+      const text = "QuietMiles Packing List:\n" + savedItems.map(p => `- ${p.title} (${p.carryOnNote})`).join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        const label = document.getElementById("copy-list-text");
+        label.textContent = "Copied!";
+        setTimeout(() => { label.textContent = "Copy Packing List"; }, 2000);
+      } catch (e) {}
+    });
+
+    // Privacy Modal
+    const modal = document.getElementById("privacy-modal");
+    const toggleModal = (show) => {
+      modal.classList.toggle("hidden", !show);
+      modal.classList.toggle("flex", show);
+    };
+    document.getElementById("open-privacy").addEventListener("click", () => toggleModal(true));
+    document.getElementById("close-privacy").addEventListener("click", () => toggleModal(false));
+    document.getElementById("close-privacy-btn").addEventListener("click", () => toggleModal(false));
+    modal.addEventListener("click", (e) => { if (e.target === modal) toggleModal(false); });
+
+    // Init
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updateSavedUI();
+    renderProducts();
+  </script>
+</body>
+</html>
