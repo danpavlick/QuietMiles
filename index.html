@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QuietMiles — Curated Toddler Travel Gear, Parent Sanity Savers &amp; Snacks</title>
-  <meta name="description" content="A parent-curated edit of screen-free toddler travel toys (ages 1–5), sanity-saving gear for parents, and low-mess travel snacks for flights and road trips." />
+  <title>QuietMiles — Curated Toddler Travel Gear, Survival Guide &amp; Snacks</title>
+  <meta name="description" content="A parent-curated edit of screen-free toddler travel toys (ages 1–5), sanity-saving gear for parents, low-mess travel snacks, and a real-world Survival Guide." />
 
   <!-- Minimalist Paper Airplane & Dotted Trail Favicon (Browser Tab & Home Screen) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23F9F6F1'/%3E%3Cpath d='M12 42C18 46 24 45 28 39' stroke='%232D4739' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='3.5 4.5'/%3E%3Cpath d='M27 32C20 35 20 46 29 48C37 49 44 42 54 44' stroke='%23B86643' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='4 4.5'/%3E%3Cpath d='M33 51C39 50 44 47 49 47' stroke='%232D4739' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M24 26L50 14L38 40L32 33L24 26Z' fill='%23F9F6F1' stroke='%232D4739' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M50 14L32 33' stroke='%232D4739' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M32 33L31 41L36 37' stroke='%232D4739' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -136,10 +136,10 @@
 
   <!-- Sticky Navigation + Always-On-Top 3-Section Toggle -->
   <nav class="sticky top-0 z-30 bg-oat/95 backdrop-blur-md border-b border-stoneBorder overflow-visible">
-    <!-- Top Row: Animated Brand Logo & Packing List -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between overflow-visible">
-      <a href="#" id="nav-brand-logo" onclick="switchSection('kids'); return false;" class="qm-brand flex items-center gap-2 group overflow-visible">
-        <svg class="qm-logo-svg w-11 h-11 shrink-0 overflow-visible" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <!-- Top Row: Animated Brand Logo + Survival Guide & Packing List Buttons -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 overflow-visible">
+      <a href="#" id="nav-brand-logo" onclick="switchSection('kids', true); return false;" class="qm-brand flex items-center gap-1.5 sm:gap-2 group shrink-0 overflow-visible">
+        <svg class="qm-logo-svg w-9 h-9 sm:w-11 sm:h-11 shrink-0 overflow-visible" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <!-- Continuously Flowing Sage & Terracotta Dotted Flight Trails -->
           <path class="qm-trail-sage" d="M10 43C17 47 24 45 29 38" stroke="#2D4739" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4 4"/>
           <path class="qm-trail-clay" d="M27 32C19 36 20 47 29 49C38 50 45 42 55 44" stroke="#B86643" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="4 4"/>
@@ -151,22 +151,34 @@
             <path d="M32 33L31 41L36 37" stroke="#2D4739" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
           </g>
         </svg>
-        <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-ink">QuietMiles</span>
+        <span class="font-serif text-lg sm:text-2xl font-medium tracking-tight text-ink">QuietMiles</span>
       </a>
 
-      <button id="toggle-saved-btn" type="button"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-stoneBorder bg-white text-ink hover:border-sage/40 transition shadow-sm">
-        <svg class="w-4 h-4 text-clay" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-        </svg>
-        <span>Packing List</span>
-        <span id="saved-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-sand text-ink text-[11px] font-semibold">0</span>
-      </button>
+      <!-- Right Action Pills: Survival Guide & Packing List -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button id="toggle-guide-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-sm font-medium border border-stoneBorder bg-white text-ink hover:border-sage/40 transition shadow-sm whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sage shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Survival Guide</span>
+        </button>
+
+        <button id="toggle-saved-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-sm font-medium border border-stoneBorder bg-white text-ink hover:border-sage/40 transition shadow-sm whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-clay shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span class="hidden xs:inline sm:inline">Packing List</span>
+          <span class="inline xs:hidden sm:hidden">List</span>
+          <span id="saved-count" class="inline-flex items-center justify-center min-w-[18px] h-[18px] sm:min-w-[20px] sm:h-5 px-1 sm:px-1.5 rounded-full bg-sand text-ink text-[10px] sm:text-[11px] font-semibold">0</span>
+        </button>
+      </div>
     </div>
 
     <!-- Bottom Sticky Row: Persistent 3-Section Segmented Toggle -->
     <div class="border-t border-stoneBorder/70 bg-oat/95">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-center sm:justify-start">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-center sm:justify-start">
         <div role="tablist" aria-label="Travel gear sections" class="inline-grid grid-cols-3 w-full sm:w-auto p-1 rounded-full bg-sand/80 border border-stoneBorder gap-1">
           <button role="tab" data-section="kids" aria-selected="true"
             class="section-tab px-3 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-sage text-oat shadow-sm">
@@ -188,131 +200,189 @@
     </div>
   </nav>
 
-  <!-- Editorial Hero -->
-  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-5 sm:pt-11 sm:pb-7">
-    <div class="max-w-2xl">
-      <p id="hero-eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-2">
-        The Screen-Free Travel Edit · Ages 1–5
-      </p>
-      <h1 id="hero-title" class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.1] mb-3">
-        Calm flights. Quiet drives. <span class="italic text-sage">Zero screens.</span>
-      </h1>
-      <p id="hero-subtitle" class="text-sm sm:text-base text-muted leading-relaxed mb-4">
-        Parent-curated travel toys, sanity savers for mom and dad, and low-mess snacks—everything that actually earns a spot in your carry-on.
-      </p>
-
-      <!-- Editorial Reader Disclosure (Clear, High-Contrast, Amazon & FTC Compliant) -->
-      <div class="inline-flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-sand/70 border border-stoneBorder text-xs text-muted leading-relaxed">
-        <svg class="w-4 h-4 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <p>
-          <strong class="font-semibold text-ink">Reader Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Every item below is independently selected; clicking our paid links earns us a small commission.
+  <!-- =======================================================================
+       CATALOG VIEW (Hero + Kits + Filters + Product Grid)
+       ======================================================================= -->
+  <div id="catalog-view">
+    <!-- Editorial Hero -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-5 sm:pt-11 sm:pb-7">
+      <div class="max-w-2xl">
+        <p id="hero-eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-2">
+          The Screen-Free Travel Edit · Ages 1–5
         </p>
+        <h1 id="hero-title" class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.1] mb-3">
+          Calm flights. Quiet drives. <span class="italic text-sage">Zero screens.</span>
+        </h1>
+        <p id="hero-subtitle" class="text-sm sm:text-base text-muted leading-relaxed mb-4">
+          Parent-curated travel toys, sanity savers for mom and dad, and low-mess snacks—everything that actually earns a spot in your carry-on.
+        </p>
+
+        <!-- Editorial Reader Disclosure (Clear, High-Contrast, Amazon & FTC Compliant) -->
+        <div class="inline-flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-sand/70 border border-stoneBorder text-xs text-muted leading-relaxed">
+          <svg class="w-4 h-4 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p>
+            <strong class="font-semibold text-ink">Reader Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Every item below is independently selected; clicking our paid links earns us a small commission.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Catalog Content -->
+    <main id="catalog-top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 scroll-mt-28">
+
+      <!-- Quick-Pick Kits Bar (Dynamic per Section) -->
+      <section id="kits-section" aria-label="Quick-Pick Kits" class="mb-4">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="kit-filters"></div>
+      </section>
+
+      <!-- Filter & Search Bar -->
+      <section aria-label="Filter travel gear" class="bg-white rounded-2xl border border-stoneBorder p-4 sm:p-5 shadow-[0_2px_12px_rgba(28,27,25,0.03)] mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-3.5 justify-between">
+          <!-- Search -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search toys, coloring, quiet play, magnetic..."
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-oat/70 rounded-xl border border-stoneBorder text-ink placeholder:text-muted/70 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sage/20 focus:border-sage transition"
+            />
+          </div>
+
+          <!-- Pill Filters -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+            <!-- Age Filter (Shown for Kids & Snacks, hidden for Parents) -->
+            <div id="age-filter-wrap" class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Age</span>
+              <div class="inline-flex p-1 rounded-full bg-oat border border-stoneBorder" id="age-filters">
+                <button data-age="all" class="age-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition">All</button>
+                <button data-age="1-2" class="age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">1–2 yrs</button>
+                <button data-age="3-5" class="age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">3–5 yrs</button>
+              </div>
+            </div>
+
+            <!-- Trip Filter -->
+            <div id="mode-filter-wrap" class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Trip</span>
+              <div class="inline-flex p-1 rounded-full bg-oat border border-stoneBorder" id="mode-filters">
+                <button data-mode="all" class="mode-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition">All</button>
+                <button data-mode="plane" class="mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">Flights</button>
+                <button data-mode="car" class="mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">Road Trips</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Status & Packing List Bar -->
+        <div class="mt-3.5 pt-3 border-t border-stoneBorder/70 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+          <div class="flex items-center gap-2">
+            <span>Showing <strong id="item-count" class="text-ink font-semibold">16</strong> <span id="item-count-label">kid essentials</span></span>
+            <span id="saved-view-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-clay-soft text-clay font-medium">
+              Viewing Full Packing List
+              <button id="exit-saved-view" class="hover:underline font-bold ml-1">&times;</button>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="copy-list-btn" class="hidden inline-flex items-center gap-1.5 text-sage font-semibold hover:underline">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-list-text">Share Packing List</span>
+            </button>
+            <button id="reset-filters-btn" class="hidden text-muted hover:text-ink underline">Reset filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-stoneBorder p-12 text-center">
+        <p class="font-serif text-xl text-ink mb-2">No essentials match that filter</p>
+        <p id="empty-state-msg" class="text-sm text-muted mb-5">Try clearing your search or switching back to all items.</p>
+        <button id="empty-reset-btn" class="px-5 py-2.5 rounded-full bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">
+          Show All Picks
+        </button>
+      </div>
+
+      <!-- Editorial Note (Adds Original Value & Parent Trust) -->
+      <section class="mt-14 bg-white rounded-2xl border border-stoneBorder p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-clay mb-2">Our Packing Rule</p>
+          <h2 class="font-serif text-2xl font-medium text-ink leading-snug">Why fewer, better picks win every trip.</h2>
+        </div>
+        <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-muted leading-relaxed">
+          <div>
+            <h3 class="font-semibold text-ink mb-1">1. The "One-Out" Trick</h3>
+            <p>Hand over a single new toy or snack every 30 minutes instead of dumping the whole backpack at once. Novelty buys twice as much quiet time as quantity.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-ink mb-1">2. Pack for Yourself Too</h3>
+            <p>A hydrated, rested parent handles a tarmac delay ten times better. Bookmark your favorite items from all three tabs into one shareable packing list.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       NEW SECTION: SURVIVAL GUIDE EDITORIAL VIEW
+       ======================================================================= -->
+  <section id="survival-guide-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 sm:pt-11">
+    <!-- Top Back Button & Eyebrow -->
+    <div class="mb-6">
+      <button id="back-to-gear-btn" type="button"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-sage hover:text-sage-dark mb-5 transition">
+        <span>&larr;</span>
+        <span>Back to Travel Gear</span>
+      </button>
+
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-2">
+          Real-World Travel Playbook
+        </p>
+        <h1 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.1] mb-3">
+          The Calm-Parent <span class="italic text-sage">Survival Guide</span>
+        </h1>
+        <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">
+          Practical, battle-tested habits for smoother flights and road trips with toddlers—no extra clutter required.
+        </p>
+
+        <!-- Compact Affiliate Disclosure Note for Mentioned Gear -->
+        <div class="inline-flex items-start gap-2 px-3.5 py-2 rounded-xl bg-sand/70 border border-stoneBorder text-xs text-muted leading-relaxed">
+          <svg class="w-4 h-4 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p>Some tips mention gear we love; product links below are paid Amazon affiliate links.</p>
+        </div>
       </div>
     </div>
-  </header>
 
-  <!-- Main Content -->
-  <main id="catalog-top" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 scroll-mt-28">
-
-    <!-- Quick-Pick Kits Bar (Dynamic per Section) -->
-    <section id="kits-section" aria-label="Quick-Pick Kits" class="mb-4">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="kit-filters"></div>
-    </section>
-
-    <!-- Filter & Search Bar -->
-    <section aria-label="Filter travel gear" class="bg-white rounded-2xl border border-stoneBorder p-4 sm:p-5 shadow-[0_2px_12px_rgba(28,27,25,0.03)] mb-6">
-      <div class="flex flex-col lg:flex-row lg:items-center gap-3.5 justify-between">
-        <!-- Search -->
-        <div class="relative flex-1 max-w-md">
-          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-          </svg>
-          <input
-            type="text"
-            id="search-input"
-            placeholder="Search toys, coloring, quiet play, magnetic..."
-            class="w-full pl-10 pr-4 py-2.5 text-sm bg-oat/70 rounded-xl border border-stoneBorder text-ink placeholder:text-muted/70 focus:outline-none focus:bg-white focus:ring-2 focus:ring-sage/20 focus:border-sage transition"
-          />
-        </div>
-
-        <!-- Pill Filters -->
-        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-          <!-- Age Filter (Shown for Kids & Snacks, hidden for Parents) -->
-          <div id="age-filter-wrap" class="flex items-center gap-1.5">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Age</span>
-            <div class="inline-flex p-1 rounded-full bg-oat border border-stoneBorder" id="age-filters">
-              <button data-age="all" class="age-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition">All</button>
-              <button data-age="1-2" class="age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">1–2 yrs</button>
-              <button data-age="3-5" class="age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">3–5 yrs</button>
-            </div>
-          </div>
-
-          <!-- Trip Filter -->
-          <div id="mode-filter-wrap" class="flex items-center gap-1.5">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-muted mr-1">Trip</span>
-            <div class="inline-flex p-1 rounded-full bg-oat border border-stoneBorder" id="mode-filters">
-              <button data-mode="all" class="mode-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition">All</button>
-              <button data-mode="plane" class="mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">Flights</button>
-              <button data-mode="car" class="mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition">Road Trips</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Active Status & Packing List Bar -->
-      <div class="mt-3.5 pt-3 border-t border-stoneBorder/70 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-        <div class="flex items-center gap-2">
-          <span>Showing <strong id="item-count" class="text-ink font-semibold">16</strong> <span id="item-count-label">kid essentials</span></span>
-          <span id="saved-view-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-clay-soft text-clay font-medium">
-            Viewing Full Packing List
-            <button id="exit-saved-view" class="hover:underline font-bold ml-1">&times;</button>
-          </span>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <button id="copy-list-btn" class="hidden inline-flex items-center gap-1.5 text-sage font-semibold hover:underline">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span id="copy-list-text">Share Packing List</span>
-          </button>
-          <button id="reset-filters-btn" class="hidden text-muted hover:text-ink underline">Reset filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Product Grid -->
-    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden bg-white rounded-2xl border border-stoneBorder p-12 text-center">
-      <p class="font-serif text-xl text-ink mb-2">No essentials match that filter</p>
-      <p id="empty-state-msg" class="text-sm text-muted mb-5">Try clearing your search or switching back to all items.</p>
-      <button id="empty-reset-btn" class="px-5 py-2.5 rounded-full bg-sage text-white text-xs font-semibold hover:bg-sage-dark transition">
-        Show All Picks
+    <!-- Survival Guide Category Filter Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-7" id="guide-filters">
+      <button data-guide-cat="all" class="guide-cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-ink text-oat transition">
+        All Tips (10)
+      </button>
+      <button data-guide-cat="flights" class="guide-cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition">
+        ✈️ Flights
+      </button>
+      <button data-guide-cat="road" class="guide-cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition">
+        🚗 Road Trips
+      </button>
+      <button data-guide-cat="food" class="guide-cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition">
+        🍎 Food &amp; Snacks
       </button>
     </div>
 
-    <!-- Editorial Note (Adds Original Value & Parent Trust) -->
-    <section class="mt-14 bg-white rounded-2xl border border-stoneBorder p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-clay mb-2">Our Packing Rule</p>
-        <h2 class="font-serif text-2xl font-medium text-ink leading-snug">Why fewer, better picks win every trip.</h2>
-      </div>
-      <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-muted leading-relaxed">
-        <div>
-          <h3 class="font-semibold text-ink mb-1">1. The "One-Out" Trick</h3>
-          <p>Hand over a single new toy or snack every 30 minutes instead of dumping the whole backpack at once. Novelty buys twice as much quiet time as quantity.</p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-ink mb-1">2. Pack for Yourself Too</h3>
-          <p>A hydrated, rested parent handles a tarmac delay ten times better. Bookmark your favorite items from all three tabs into one shareable packing list.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+    <!-- 2-Column Editorial Tips Grid -->
+    <div id="guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+  </section>
 
   <!-- Footer -->
   <footer class="border-t border-stoneBorder bg-sand/40 overflow-visible">
@@ -409,6 +479,92 @@
         ]
       }
     };
+
+    // =========================================================================
+    // SURVIVAL GUIDE TIPS DATASET (10 Battle-Tested Parent Tips)
+    // =========================================================================
+    const survivalTips = [
+      {
+        num: "01",
+        title: "Don't Cut Up the Apple",
+        categoryLabel: "Food & Snacks · Flights & Road Trips",
+        categories: ["food", "flights", "road"],
+        body: "Hand your toddler a whole, washed apple instead of slices. Eating it whole lets them be completely self-sufficient, keeps both hands busy, and—best of all—eats up 15–20 quiet minutes all on its own.",
+        mentionedIds: []
+      },
+      {
+        num: "02",
+        title: "The 'One-Out' Toy Drip",
+        categoryLabel: "Flights & Road Trips",
+        categories: ["flights", "road"],
+        body: "Never hand over the full activity bag at boarding. Pull out one novel item every 30 minutes, starting with the simplest and saving favorites for the final 45-minute descent.",
+        mentionedIds: ["water-wow"]
+      },
+      {
+        num: "03",
+        title: "Board Last, Not First",
+        categoryLabel: "Flights",
+        categories: ["flights"],
+        body: "Family boarding sounds helpful, but it often adds 30 extra minutes of sitting strapped in before pushback. Let kids burn energy at the gate and board near the end—or send one parent on early with the carry-ons while the other boards last with the kids.",
+        mentionedIds: []
+      },
+      {
+        num: "04",
+        title: "Bring a Roll of Blue Painter's Tape",
+        categoryLabel: "Flights & Road Trips",
+        categories: ["flights", "road"],
+        body: "Stick short strips to the airplane window, tray table, or armrests and let your 1- to 3-year-old peel and re-stick them. Zero sticky residue, weighs nothing, and buys 20 minutes of quiet focus.",
+        mentionedIds: []
+      },
+      {
+        num: "05",
+        title: "Turn Snacks Into an Activity",
+        categoryLabel: "Food & Snacks · Flights & Road Trips",
+        categories: ["food", "flights", "road"],
+        body: "Portion dry snacks into separate compartments before leaving. Toddlers eat slower and stay occupied longer when choosing what's next—without dumping a whole bag on the floor.",
+        mentionedIds: ["snack-spinner", "thats-it-bars"]
+      },
+      {
+        num: "06",
+        title: "Pack Water Pens Empty Through TSA",
+        categoryLabel: "Flights",
+        categories: ["flights"],
+        body: "Cabin pressure changes can make filled water-coloring pens leak inside your diaper bag. Pack them dry and fill at a water fountain right after security.",
+        mentionedIds: ["water-wow"]
+      },
+      {
+        num: "07",
+        title: "Pack a Backup Shirt for Yourself",
+        categoryLabel: "Flights & Road Trips",
+        categories: ["flights", "road"],
+        body: "Every parent packs extra toddler clothes and forgets their own. If a pouch explodes or someone gets airsick on your lap, a rolled-up spare tee in a waterproof bag saves the rest of the travel day.",
+        mentionedIds: ["wet-dry-bag"]
+      },
+      {
+        num: "08",
+        title: "Time Chewy Snacks for Takeoff & Descent",
+        categoryLabel: "Flights · Food & Snacks",
+        categories: ["flights", "food"],
+        body: "Have a pouch, straw cup, or chewy fruit strip ready the moment the wheels lift off and again when descent begins—swallowing relieves ear pressure far better than trying to explain how to pop ears.",
+        mentionedIds: ["mango-strips", "serenity-pouches"]
+      },
+      {
+        num: "09",
+        title: "Take the Edge Off Cabin Noise for Yourself",
+        categoryLabel: "Flights & Road Trips",
+        categories: ["flights", "road"],
+        body: "A regulated parent handles delays ten times better. Slipping in noise-reducing earplugs takes the sharp edge off engine roar and overtired fussing while still letting you hear your partner and flight attendants.",
+        mentionedIds: ["loop-earplugs"]
+      },
+      {
+        num: "10",
+        title: "Stop Before the Meltdown (The 10-Minute Grass Reset)",
+        categoryLabel: "Road Trips",
+        categories: ["road"],
+        body: "On long drives, stop every 2 hours before anyone starts crying. Skip sitting in a fast-food booth and spend 10 minutes letting kids sprint around a grassy rest area so they're actually ready to get back in the car seat.",
+        mentionedIds: []
+      }
+    ];
 
     // =========================================================================
     // BESPOKE EDITORIAL SVG ILLUSTRATIONS (Displayed until you add real photos)
@@ -953,6 +1109,9 @@
       }
     ];
 
+    // Quick lookup map for linking mentioned products inside the Survival Guide
+    const productById = Object.fromEntries(products.map(p => [p.id, p]));
+
     // Application State
     let currentSection = "kids";
     let currentKit = "all";
@@ -960,6 +1119,8 @@
     let currentMode = "all";
     let searchQuery = "";
     let showSavedOnly = false;
+    let showGuide = false;
+    let currentGuideCategory = "all";
     let savedIds = [];
 
     try {
@@ -968,30 +1129,49 @@
       savedIds = [];
     }
 
+    function getAmazonUrl(p) {
+      return p.url ? p.url : `https://www.amazon.com/s?k=${p.query}&tag=${AFFILIATE_TAG}`;
+    }
+
     function persistSaved() {
       try {
         localStorage.setItem("quietmiles_saved", JSON.stringify(savedIds));
       } catch (e) {}
-      updateSavedUI();
+      updateTopActionButtons();
     }
 
-    function updateSavedUI() {
+    function updateTopActionButtons() {
       const countEl = document.getElementById("saved-count");
-      const toggleBtn = document.getElementById("toggle-saved-btn");
+      const savedBtn = document.getElementById("toggle-saved-btn");
+      const guideBtn = document.getElementById("toggle-guide-btn");
       const savedPill = document.getElementById("saved-view-pill");
       const copyBtn = document.getElementById("copy-list-btn");
 
       countEl.textContent = savedIds.length;
 
-      if (showSavedOnly) {
-        toggleBtn.classList.add("border-sage", "bg-sage-soft");
+      // Packing List active styling
+      if (showSavedOnly && !showGuide) {
+        savedBtn.classList.add("border-sage", "bg-sage-soft");
         savedPill.classList.remove("hidden");
       } else {
-        toggleBtn.classList.remove("border-sage", "bg-sage-soft");
+        savedBtn.classList.remove("border-sage", "bg-sage-soft");
         savedPill.classList.add("hidden");
       }
 
+      // Survival Guide active styling
+      if (showGuide) {
+        guideBtn.classList.add("border-sage", "bg-sage-soft", "text-sage");
+      } else {
+        guideBtn.classList.remove("border-sage", "bg-sage-soft", "text-sage");
+      }
+
       copyBtn.classList.toggle("hidden", savedIds.length === 0);
+    }
+
+    function updateViewVisibility() {
+      document.getElementById("catalog-view").classList.toggle("hidden", showGuide);
+      document.getElementById("survival-guide-view").classList.toggle("hidden", !showGuide);
+      updateTopActionButtons();
     }
 
     function toggleSave(id) {
@@ -1002,6 +1182,71 @@
       }
       persistSaved();
       renderProducts();
+    }
+
+    function renderSurvivalGuide() {
+      const grid = document.getElementById("guide-grid");
+      const filteredTips = survivalTips.filter(t =>
+        currentGuideCategory === "all" || t.categories.includes(currentGuideCategory)
+      );
+
+      grid.innerHTML = filteredTips.map(tip => {
+        const mentionedHtml = tip.mentionedIds.length > 0
+          ? `<div class="mt-4 pt-3.5 border-t border-stoneBorder/70">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted mb-2">Mentioned Gear · Paid Link</p>
+              <div class="flex flex-wrap gap-2">
+                ${tip.mentionedIds.map(id => {
+                  const p = productById[id];
+                  if (!p) return "";
+                  const url = getAmazonUrl(p);
+                  return `
+                    <a href="${url}" target="_blank" rel="nofollow sponsored noopener"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-oat hover:bg-sage hover:text-oat border border-stoneBorder text-xs font-medium text-ink transition">
+                      <span>${p.title}</span>
+                      <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                      </svg>
+                    </a>
+                  `;
+                }).join("")}
+              </div>
+            </div>`
+          : "";
+
+        return `
+          <article class="bg-white rounded-2xl border border-stoneBorder p-6 flex flex-col justify-between shadow-[0_2px_12px_rgba(28,27,25,0.03)] hover:shadow-[0_10px_24px_rgba(28,27,25,0.06)] transition">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3.5">
+                <span class="font-serif text-lg font-medium text-clay">${tip.num}</span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.13em] text-sage bg-sage-soft px-2.5 py-0.5 rounded-full">
+                  ${tip.categoryLabel}
+                </span>
+              </div>
+              <h2 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug mb-2.5">
+                ${tip.title}
+              </h2>
+              <p class="text-sm text-muted leading-relaxed">
+                ${tip.body}
+              </p>
+            </div>
+            ${mentionedHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openSurvivalGuide() {
+      showGuide = true;
+      showSavedOnly = false;
+      updateViewVisibility();
+      renderSurvivalGuide();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeSurvivalGuide() {
+      showGuide = false;
+      updateViewVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderKitsBar() {
@@ -1036,7 +1281,7 @@
             syncFilterButtons();
           }
           renderKitsBar();
-          updateSavedUI();
+          updateTopActionButtons();
           renderProducts();
         });
       });
@@ -1065,6 +1310,7 @@
       currentMode = "all";
       searchQuery = "";
       showSavedOnly = false;
+      showGuide = false;
       document.getElementById("search-input").value = "";
 
       // Update Sticky Section Tabs
@@ -1088,7 +1334,7 @@
 
       syncFilterButtons();
       renderKitsBar();
-      updateSavedUI();
+      updateViewVisibility();
       renderProducts();
 
       if (shouldScroll && window.scrollY > 180) {
@@ -1157,7 +1403,7 @@
       const sectionLabels = { kids: "Kids", parents: "Parents", snacks: "Snacks" };
 
       grid.innerHTML = filtered.map(p => {
-        const amazonUrl = p.url ? p.url : `https://www.amazon.com/s?k=${p.query}&tag=${AFFILIATE_TAG}`;
+        const amazonUrl = getAmazonUrl(p);
         const isSaved = savedIds.includes(p.id);
         const modeText = p.mode.length === 2 ? "Flights & Car" : (p.mode[0] === "plane" ? "Flights" : "Road Trips");
         const ageText = p.age.length === 0
@@ -1242,7 +1488,7 @@
 
       syncFilterButtons();
       renderKitsBar();
-      updateSavedUI();
+      updateTopActionButtons();
       renderProducts();
     }
 
@@ -1276,6 +1522,30 @@
     document.querySelectorAll(".qm-brand").forEach(brand => {
       brand.addEventListener("click", () => launchBrandPlane(brand));
       brand.addEventListener("touchstart", () => launchBrandPlane(brand), { passive: true });
+    });
+
+    // Survival Guide Listeners
+    document.getElementById("toggle-guide-btn").addEventListener("click", () => {
+      if (showGuide) {
+        closeSurvivalGuide();
+      } else {
+        openSurvivalGuide();
+      }
+    });
+
+    document.getElementById("back-to-gear-btn").addEventListener("click", closeSurvivalGuide);
+
+    document.querySelectorAll(".guide-cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentGuideCategory = btn.dataset.guideCat;
+        document.querySelectorAll(".guide-cat-btn").forEach(b => {
+          const active = b.dataset.guideCat === currentGuideCategory;
+          b.className = active
+            ? "guide-cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-ink text-oat transition"
+            : "guide-cat-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition";
+        });
+        renderSurvivalGuide();
+      });
     });
 
     // Section Tab Listeners
@@ -1312,10 +1582,15 @@
     });
 
     document.getElementById("toggle-saved-btn").addEventListener("click", () => {
-      showSavedOnly = !showSavedOnly;
+      if (showGuide) {
+        showGuide = false;
+        showSavedOnly = true;
+      } else {
+        showSavedOnly = !showSavedOnly;
+      }
       document.getElementById("age-filter-wrap").classList.toggle("hidden", !showSavedOnly && currentSection === "parents");
       renderKitsBar();
-      updateSavedUI();
+      updateViewVisibility();
       renderProducts();
       if (showSavedOnly && window.scrollY > 180) {
         document.getElementById("catalog-top").scrollIntoView({ behavior: "smooth" });
@@ -1326,7 +1601,7 @@
       showSavedOnly = false;
       document.getElementById("age-filter-wrap").classList.toggle("hidden", currentSection === "parents");
       renderKitsBar();
-      updateSavedUI();
+      updateTopActionButtons();
       renderProducts();
     });
 
@@ -1372,6 +1647,7 @@
     // Init
     document.getElementById("year").textContent = new Date().getFullYear();
     switchSection("kids", false);
+    renderSurvivalGuide();
 
     // Trigger a 1-time welcome takeoff 600ms after page load so the animation is immediately visible
     window.addEventListener("load", () => {
