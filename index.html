@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QuietMiles — Curated Toddler Travel Gear, Parent Sanity Savers &amp; Snacks</title>
   <meta name="description" content="A parent-curated edit of screen-free toddler travel toys (ages 1–5), sanity-saving gear for parents, and low-mess travel snacks for flights and road trips." />
+  <!-- Minimalist Paper Airplane & Dotted Trail Favicon (Shows in Browser Tab & Home Screen) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23F9F6F1'/%3E%3Cpath d='M24 26L50 14L38 40L32 33L24 26Z' stroke='%232D4739' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M50 14L32 33' stroke='%232D4739' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M32 33L31 41L36 37' stroke='%232D4739' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M12 42C18 46 24 45 28 39' stroke='%232D4739' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='3.5 4.5'/%3E%3Cpath d='M27 32C20 35 20 46 29 48C37 49 44 42 54 44' stroke='%23B86643' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='4 4.5'/%3E%3Cpath d='M33 51C39 50 44 47 49 47' stroke='%232D4739' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23F9F6F1'/%3E%3Cpath d='M24 26L50 14L38 40L32 33L24 26Z' stroke='%232D4739' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M50 14L32 33' stroke='%232D4739' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M32 33L31 41L36 37' stroke='%232D4739' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M12 42C18 46 24 45 28 39' stroke='%232D4739' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='3.5 4.5'/%3E%3Cpath d='M27 32C20 35 20 46 29 48C37 49 44 42 54 44' stroke='%23B86643' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='4 4.5'/%3E%3Cpath d='M33 51C39 50 44 47 49 47' stroke='%232D4739' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -50,8 +53,15 @@
   <nav class="sticky top-0 z-30 bg-oat/95 backdrop-blur-md border-b border-stoneBorder">
     <!-- Top Row: Brand & Packing List -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <a href="#" onclick="switchSection('kids'); return false;" class="flex items-center gap-2.5 group">
-        <span class="w-7 h-7 rounded-full bg-sage text-oat flex items-center justify-center font-serif text-sm font-semibold tracking-tight group-hover:bg-sage-dark transition">Q</span>
+      <a href="#" onclick="switchSection('kids'); return false;" class="flex items-center gap-2 group">
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M24 26L50 14L38 40L32 33L24 26Z" stroke="#2D4739" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M50 14L32 33" stroke="#2D4739" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M32 33L31 41L36 37" stroke="#2D4739" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M12 42C18 46 24 45 28 39" stroke="#2D4739" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.5 4.5"/>
+          <path d="M27 32C20 35 20 46 29 48C37 49 44 42 54 44" stroke="#B86643" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4.5"/>
+          <path d="M33 51C39 50 44 47 49 47" stroke="#2D4739" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
         <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-ink">QuietMiles</span>
       </a>
 
@@ -219,7 +229,17 @@
   <footer class="border-t border-stoneBorder bg-sand/40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-muted">
       <div class="max-w-xl space-y-2">
-        <p class="font-serif text-base text-ink font-medium">QuietMiles</p>
+        <div class="flex items-center gap-2">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M24 26L50 14L38 40L32 33L24 26Z" stroke="#2D4739" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M50 14L32 33" stroke="#2D4739" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M32 33L31 41L36 37" stroke="#2D4739" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M12 42C18 46 24 45 28 39" stroke="#2D4739" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.5 4.5"/>
+            <path d="M27 32C20 35 20 46 29 48C37 49 44 42 54 44" stroke="#B86643" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4.5"/>
+            <path d="M33 51C39 50 44 47 49 47" stroke="#2D4739" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <p class="font-serif text-base text-ink font-medium">QuietMiles</p>
+        </div>
         <p class="leading-relaxed">
           <strong class="text-ink font-semibold">Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Product availability and pricing are subject to change on Amazon. QuietMiles is an independent resource created for parents and adult caregivers.
         </p>
