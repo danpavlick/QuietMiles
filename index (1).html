@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuietTrip | Screen-Free Toddler Travel Gear (Ages 1–5)</title>
+  <meta name="description" content="Parent-tested, screen-free travel toys and gear for toddlers ages 1–5. Filter by age and airplane or road trip." />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- Top Affiliate Disclosure Bar (FTC & Amazon Compliant) -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 text-center">
+    As an Amazon Associate I earn from qualifying purchases. Links below are paid affiliate links.
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-indigo-600">QuietTrip ✈️🚗</h1>
+        <p class="text-xs text-slate-500">Parent-tested, screen-free travel gear for ages 1–5</p>
+      </div>
+      <div class="text-xs text-slate-500">
+        Showing <span id="item-count" class="font-bold text-slate-800">16</span> curated picks
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <!-- Filter & Search Controls -->
+    <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 mb-6 space-y-4">
+      <!-- Search Input -->
+      <div>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search toys, snacks, coloring, quiet play..."
+          class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+        />
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-between">
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Child Age</span>
+          <div class="flex flex-wrap gap-2" id="age-filters">
+            <button data-age="all" class="age-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition">All Ages</button>
+            <button data-age="1-2" class="age-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1–2 Years</button>
+            <button data-age="3-5" class="age-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3–5 Years</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Trip Type</span>
+          <div class="flex flex-wrap gap-2" id="mode-filters">
+            <button data-mode="all" class="mode-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition">All Trips</button>
+            <button data-mode="plane" class="mode-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">✈️ Airplane</button>
+            <button data-mode="car" class="mode-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🚗 Road Trip</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-12 text-slate-500 text-sm">
+      No travel gear matched your filters. Try clearing your search or selecting "All Ages."
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs text-slate-500 border-t border-slate-200 mt-12 space-y-3">
+    <p>
+      <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. When you click links to Amazon on QuietTrip and make a purchase, we may earn a commission.
+    </p>
+    <p class="text-slate-400">
+      Product prices and availability are accurate as of the time you click through to Amazon and are subject to change.
+    </p>
+    <div class="pt-2">
+      <button id="open-privacy" class="underline hover:text-indigo-600 transition">Privacy Policy</button>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacy-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900">Privacy Policy</h2>
+        <button id="close-privacy" class="text-slate-400 hover:text-slate-700 text-xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-3 leading-relaxed">
+        <p><strong>Last Updated:</strong> December 2026</p>
+        <p>QuietTrip is an informational directory built for parents and adult caregivers. We do not require user accounts, logins, or direct form submissions, and we do not knowingly collect personal information from children under 13.</p>
+        <p><strong>Affiliate Links & Third-Party Cookies:</strong> QuietTrip participates in the Amazon Services LLC Associates Program. When you click an outbound product link, Amazon may place cookies on your browser to track qualifying purchases in accordance with Amazon's own Privacy Notice.</p>
+        <p><strong>Analytics:</strong> We may use privacy-friendly, aggregated web analytics to understand which product categories are most helpful to visitors.</p>
+        <p><strong>External Websites:</strong> Once you leave QuietTrip via an outbound link, we are not responsible for the privacy practices or content of third-party websites.</p>
+      </div>
+      <button id="close-privacy-btn" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm py-2 rounded-lg transition">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STEP 1: REPLACE THIS WITH YOUR AMAZON ASSOCIATES STORE ID ONCE APPROVED
+    // =========================================================================
+    const AFFILIATE_TAG = "yourtag-20";
+
+    // =========================================================================
+    // STEP 2: CURATED TRAVEL GEAR DATASET
+    // Tip: Once you get SiteStripe access, you can add a direct `url` property
+    // to any item to override the default Amazon search link.
+    // =========================================================================
+    const products = [
+      {
+        title: "Melissa & Doug Water Wow! Activity Pad",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        tag: "Zero-Mess Coloring",
+        why: "Refillable water pen reveals hidden colors on chunky reusable boards—zero ink on airplane tray tables or car seats.",
+        query: "Melissa+Doug+Water+Wow+Reusable+Water+Reveal"
+      },
+      {
+        title: "Silicone Suction Cup Spinner Toys (3-Pack)",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        tag: "Window Distraction",
+        why: "Sticks firmly to airplane windows, tray tables, and car windows; buys you 20+ quiet minutes during takeoff and landing.",
+        query: "Suction+Cup+Spinner+Toys+Toddler+Travel"
+      },
+      {
+        title: "8.5-Inch LCD Writing & Doodle Tablet",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        tag: "Ultra-Thin",
+        why: "Weighs under 4 ounces, slips into any seatback pocket, and clears the screen with a single button press.",
+        query: "LCD+Writing+Tablet+Kids+8.5+Inch+Travel"
+      },
+      {
+        title: "Spinning Snack Container Dispenser",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        tag: "Boredom Buster",
+        why: "Turns puffs, berries, or pretzels into a push-button game with five separate compartments while preventing lap spills.",
+        query: "GoBe+Kids+Snack+Spinner+Container"
+      },
+      {
+        title: "Montessori Felt & Buckle Busy Board",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        tag: "Soft & Quiet",
+        why: "Zippers, snaps, and buckles built into a lightweight felt tote—no hard plastic clattering when dropped.",
+        query: "Montessori+Felt+Busy+Board+Toddler+Travel"
+      },
+      {
+        title: "Reusable Puffy Sticker Play Set",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        tag: "Folds Flat",
+        why: "Opens like a slim folder with 40+ thick stickers that peel off easily without ripping or leaving sticky residue.",
+        query: "Melissa+Doug+Reusable+Puffy+Sticker+Play+Set"
+      },
+      {
+        title: "Magnetic Travel Tangram Puzzle Book",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        tag: "No Lost Pieces",
+        why: "Strong magnetic shapes stay locked to the book even during bumpy flights or highway turns.",
+        query: "Magnetic+Travel+Tangram+Puzzle+Book+Kids"
+      },
+      {
+        title: "Indestructibles Baby & Toddler Books (Set)",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        tag: "Rip & Chew Proof",
+        why: "Paper-thin, washable, and impossible to tear—you can pack five of these in the space of one chunky board book.",
+        query: "Indestructibles+Books+Set+Toddler"
+      },
+      {
+        title: "Crayola Color Wonder Mess-Free Travel Kit",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        tag: "Zero Stains",
+        why: "Clear markers only show up on the special paper—completely invisible on skin, clothes, and seatbelts.",
+        query: "Crayola+Color+Wonder+Mess+Free+Travel+Set"
+      },
+      {
+        title: "Wikki Stix Traveler Play Set",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        tag: "Pocket-Sized",
+        why: "Wax-coated yarn sticks that bend and stick together into 3D shapes with zero crumbs, glue, or cleanup.",
+        query: "Wikki+Stix+Traveler+Play+Set"
+      },
+      {
+        title: "Buckle Toy 'Buster' Plush Square",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        tag: "Clip-On",
+        why: "Soft pillow with six kid-friendly buckles and a zipper pocket that clips straight onto a stroller or backpack.",
+        query: "Buckle+Toy+Buster+Square+Toddler"
+      },
+      {
+        title: "Mini Magnetic Drawing Board (Tethered Pen)",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        tag: "Attached Stylus",
+        why: "The string-attached pen means you never have to crawl under an airplane seat to rescue a dropped crayon.",
+        query: "Mini+Magnetic+Drawing+Board+Travel+Kids"
+      },
+      {
+        title: "Sensory Pop-It Fidget Board (Silent Silicone)",
+        age: ["1-2", "3-5"],
+        mode: ["plane", "car"],
+        tag: "Calming",
+        why: "Washable silicone bubbles that keep restless hands occupied without annoying the passengers in the next row.",
+        query: "Silicone+Pop+It+Fidget+Toy+Toddler+Travel"
+      },
+      {
+        title: "Travel Lap Tray for Car Seats",
+        age: ["3-5"],
+        mode: ["car"],
+        tag: "Road Trip Essential",
+        why: "Raised edges stop crayons, snacks, and toy cars from sliding onto the floorboard out of reach.",
+        query: "Kids+Travel+Tray+Car+Seat+Lap+Desk"
+      },
+      {
+        title: "Magnetic Dress-Up or Vehicle Scene Tin",
+        age: ["3-5"],
+        mode: ["plane", "car"],
+        tag: "Self-Contained",
+        why: "The metal carrying tin doubles as the play surface and snaps shut in two seconds when it's time to deplane.",
+        query: "Magnetic+Play+Tin+Travel+Kids"
+      },
+      {
+        title: "Silicone Pull-String Activity Toy",
+        age: ["1-2"],
+        mode: ["plane", "car"],
+        tag: "Fine Motor",
+        why: "Textured food-grade silicone cords pull back and forth with gentle resistance—great for keeping 1-year-olds engaged.",
+        query: "Montessori+Pull+String+Activity+Toy+Toddler"
+      }
+    ];
+
+    let currentAge = "all";
+    let currentMode = "all";
+    let searchQuery = "";
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const emptyState = document.getElementById("empty-state");
+      const countEl = document.getElementById("item-count");
+
+      const filtered = products.filter(p => {
+        const ageMatch = currentAge === "all" || p.age.includes(currentAge);
+        const modeMatch = currentMode === "all" || p.mode.includes(currentMode);
+        const text = `${p.title} ${p.tag} ${p.why}`.toLowerCase();
+        const searchMatch = !searchQuery || text.includes(searchQuery);
+        return ageMatch && modeMatch && searchMatch;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(p => {
+        const amazonUrl = p.url ? p.url : `https://www.amazon.com/s?k=${p.query}&tag=${AFFILIATE_TAG}`;
+        const modesLabel = p.mode.map(m => m === "plane" ? "✈️" : "🚗").join(" ");
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${p.tag}</span>
+                <span class="text-xs text-slate-400">${modesLabel} · Ages ${p.age.join(" & ")}</span>
+              </div>
+              <h2 class="font-bold text-base text-slate-900 mb-2 leading-snug">${p.title}</h2>
+              <p class="text-sm text-slate-600 mb-5 leading-relaxed">${p.why}</p>
+            </div>
+            <div>
+              <a href="${amazonUrl}" target="_blank" rel="nofollow sponsored noopener"
+                 class="block w-full text-center bg-amber-400 hover:bg-amber-500 text-slate-950 font-semibold text-sm py-2.5 px-4 rounded-xl transition">
+                Check Price on Amazon →
+              </a>
+              <span class="block text-center text-[10px] text-slate-400 mt-1.5">Paid link</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Filter Button Listeners
+    document.querySelectorAll(".age-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".age-btn").forEach(b => b.className = "age-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition");
+        btn.className = "age-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition";
+        currentAge = btn.dataset.age;
+        renderProducts();
+      });
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.className = "mode-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition");
+        btn.className = "mode-btn px-3.5 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition";
+        currentMode = btn.dataset.mode;
+        renderProducts();
+      });
+    });
+
+    // Search Input Listener
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    // Privacy Policy Modal Controls
+    const modal = document.getElementById("privacy-modal");
+    const toggleModal = (show) => {
+      modal.classList.toggle("hidden", !show);
+      modal.classList.toggle("flex", show);
+    };
+    document.getElementById("open-privacy").addEventListener("click", () => toggleModal(true));
+    document.getElementById("close-privacy").addEventListener("click", () => toggleModal(false));
+    document.getElementById("close-privacy-btn").addEventListener("click", () => toggleModal(false));
+    modal.addEventListener("click", (e) => { if (e.target === modal) toggleModal(false); });
+
+    renderProducts();
+  </script>
+</body>
+</html>
