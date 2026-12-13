@@ -68,15 +68,15 @@
   </nav>
 
   <!-- Editorial Hero -->
-  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-10">
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-7 sm:pt-12 sm:pb-9">
     <div class="max-w-2xl">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-3">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-2.5">
         The Screen-Free Travel Edit · Ages 1–5
       </p>
-      <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.1] mb-4">
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.1] mb-3.5">
         Calm flights. Quiet drives. <span class="italic text-sage">Zero screens.</span>
       </h1>
-      <p class="text-sm sm:text-base text-muted leading-relaxed mb-5">
+      <p class="text-sm sm:text-base text-muted leading-relaxed mb-4">
         A parent-curated collection of compact, mess-free toys and clever travel essentials that actually hold a toddler’s attention—without cluttering your carry-on.
       </p>
 
@@ -96,7 +96,7 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
 
     <!-- Filter & Search Bar -->
-    <section aria-label="Filter travel gear" class="bg-white rounded-2xl border border-stoneBorder p-4 sm:p-5 shadow-[0_2px_12px_rgba(28,27,25,0.03)] mb-8">
+    <section aria-label="Filter travel gear" class="bg-white rounded-2xl border border-stoneBorder p-4 sm:p-5 shadow-[0_2px_12px_rgba(28,27,25,0.03)] mb-7">
       <div class="flex flex-col lg:flex-row lg:items-center gap-4 justify-between">
         <!-- Search -->
         <div class="relative flex-1 max-w-md">
@@ -136,7 +136,7 @@
       </div>
 
       <!-- Active Status & Packing List Bar -->
-      <div class="mt-4 pt-3.5 border-t border-stoneBorder/70 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+      <div class="mt-3.5 pt-3 border-t border-stoneBorder/70 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
         <div class="flex items-center gap-2">
           <span>Showing <strong id="item-count" class="text-ink font-semibold">16</strong> curated essentials</span>
           <span id="saved-view-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-clay-soft text-clay font-medium">
@@ -158,7 +158,7 @@
     </section>
 
     <!-- Product Grid -->
-    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
     <!-- Empty State -->
     <div id="empty-state" class="hidden bg-white rounded-2xl border border-stoneBorder p-12 text-center">
@@ -170,7 +170,7 @@
     </div>
 
     <!-- Editorial Note (Adds Original Value & Parent Trust) -->
-    <section class="mt-16 bg-white rounded-2xl border border-stoneBorder p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <section class="mt-14 bg-white rounded-2xl border border-stoneBorder p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
       <div>
         <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-clay mb-2">Our Packing Rule</p>
         <h2 class="font-serif text-2xl font-medium text-ink leading-snug">Why fewer, better toys win every trip.</h2>
@@ -231,69 +231,219 @@
     const AFFILIATE_TAG = "yourtag-20";
 
     // =========================================================================
+    // BESPOKE EDITORIAL SVG ILLUSTRATIONS (Displayed until you add real photos)
+    // To use your own product photos, upload them to an /images/ folder in your
+    // repo and set `image: "images/water-wow.jpg"` on any product below.
+    // =========================================================================
+    const itemArt = {
+      "water-wow": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EBF0EC"/>
+          <rect x="15" y="13" width="26" height="38" rx="4" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75"/>
+          <path d="M19 20h18M19 26h12" stroke="#B86643" stroke-width="1.75" stroke-linecap="round"/>
+          <circle cx="28" cy="38" r="6" fill="#F6EAE4" stroke="#B86643" stroke-width="1.5"/>
+          <path d="M44 19l6 6-14 14-6 1 1-6 13-15z" fill="#2D4739"/>
+          <path d="M46 15c1.5 2 3 3.5 3 5a3 3 0 11-6 0c0-1.5 1.5-3 3-5z" fill="#B86643"/>
+        </svg>`,
+      "snack-spinner": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#F6EAE4"/>
+          <circle cx="32" cy="32" r="19" fill="#FFFFFF" stroke="#B86643" stroke-width="1.75"/>
+          <path d="M32 13v38M14 26l36 12M14 38l36-12" stroke="#E5DFD5" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="7" fill="#2D4739"/>
+          <circle cx="32" cy="32" r="2.5" fill="#F9F6F1"/>
+          <circle cx="23" cy="24" r="2.2" fill="#B86643"/>
+          <circle cx="41" cy="24" r="2.2" fill="#2D4739"/>
+          <circle cx="32" cy="44" r="2.2" fill="#B86643"/>
+        </svg>`,
+      "suction-spinners": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EFEAE1"/>
+          <circle cx="32" cy="18" r="7.5" fill="#B86643"/>
+          <circle cx="20" cy="39" r="7.5" fill="#2D4739"/>
+          <circle cx="44" cy="39" r="7.5" fill="#7D9687"/>
+          <path d="M32 18v14M20 39l12-7M44 39l-12-7" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="6" fill="#FFFFFF" stroke="#1C1B19" stroke-width="1.75"/>
+        </svg>`,
+      "lcd-doodle": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EBF0EC"/>
+          <rect x="13" y="14" width="38" height="36" rx="5" fill="#1C1B19"/>
+          <rect x="17" y="18" width="30" height="24" rx="2.5" fill="#2D4739"/>
+          <path d="M21 33c4-7 8-7 11 0s7 5 11-4" stroke="#F6EAE4" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="46" r="2" fill="#B86643"/>
+        </svg>`,
+      "felt-busy-board": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EFEAE1"/>
+          <path d="M25 18v-3a7 7 0 0114 0v3" stroke="#2D4739" stroke-width="2" stroke-linecap="round"/>
+          <rect x="14" y="18" width="36" height="31" rx="5" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75"/>
+          <rect x="20" y="25" width="10" height="7" rx="2" fill="#B86643"/>
+          <circle cx="40" cy="28.5" r="4" fill="#EBF0EC" stroke="#2D4739" stroke-width="1.5"/>
+          <path d="M20 40h24" stroke="#B86643" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+        </svg>`,
+      "puffy-stickers": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#F6EAE4"/>
+          <rect x="14" y="14" width="36" height="36" rx="6" fill="#FFFFFF" stroke="#B86643" stroke-width="1.75"/>
+          <path d="M32 20l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6-4.1-3.9 5.6-.7L32 20z" fill="#2D4739"/>
+          <circle cx="23" cy="42" r="3" fill="#B86643"/>
+          <circle cx="41" cy="42" r="3" fill="#7D9687"/>
+        </svg>`,
+      "magnetic-tangram": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EBF0EC"/>
+          <polygon points="16,46 32,18 48,46" fill="#2D4739"/>
+          <polygon points="16,46 32,32 32,46" fill="#B86643"/>
+          <polygon points="32,32 48,46 32,46" fill="#EFEAE1"/>
+          <polygon points="32,18 40,32 24,32" fill="#7D9687"/>
+        </svg>`,
+      "indestructibles": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EFEAE1"/>
+          <path d="M14 20c6-2 12-2 18 2 6-4 12-4 18-2v26c-6-2-12-2-18 2-6-4-12-4-18-2V20z" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75" stroke-linejoin="round"/>
+          <path d="M32 22v26" stroke="#2D4739" stroke-width="1.5"/>
+          <circle cx="23" cy="31" r="3.5" fill="#B86643"/>
+          <path d="M37 29h8M37 35h8M37 41h5" stroke="#7D9687" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>`,
+      "color-wonder": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#F6EAE4"/>
+          <rect x="18" y="16" width="10" height="32" rx="3" fill="#2D4739"/>
+          <path d="M21 16l2-5 2 5" fill="#B86643"/>
+          <rect x="33" y="20" width="10" height="28" rx="3" fill="#B86643"/>
+          <path d="M36 20l2-5 2 5" fill="#2D4739"/>
+          <circle cx="46" cy="18" r="2.5" fill="#2D4739"/>
+          <circle cx="15" cy="24" r="2" fill="#B86643"/>
+        </svg>`,
+      "wikki-stix": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EBF0EC"/>
+          <path d="M16 42c6-18 12-18 16 0s10 10 16-18" stroke="#B86643" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M16 26c8-8 14 8 22 0s8-8 10 12" stroke="#2D4739" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`,
+      "buckle-buster": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EFEAE1"/>
+          <rect x="18" y="18" width="28" height="28" rx="7" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75"/>
+          <rect x="12" y="27" width="8" height="10" rx="2" fill="#B86643"/>
+          <rect x="44" y="27" width="8" height="10" rx="2" fill="#2D4739"/>
+          <rect x="27" y="12" width="10" height="8" rx="2" fill="#7D9687"/>
+          <rect x="27" y="44" width="10" height="8" rx="2" fill="#B86643"/>
+        </svg>`,
+      "mini-magna-doodle": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#F6EAE4"/>
+          <rect x="13" y="16" width="38" height="30" rx="5" fill="#FFFFFF" stroke="#B86643" stroke-width="1.75"/>
+          <rect x="18" y="21" width="28" height="16" rx="2" fill="#EFEAE1"/>
+          <path d="M23 32c3-5 7-5 9 0s5 2 8-4" stroke="#2D4739" stroke-width="1.75" stroke-linecap="round"/>
+          <rect x="20" y="41" width="10" height="3" rx="1.5" fill="#2D4739"/>
+        </svg>`,
+      "silent-pop-it": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EBF0EC"/>
+          <rect x="14" y="14" width="36" height="36" rx="10" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75"/>
+          <circle cx="25" cy="25" r="5" fill="#B86643"/>
+          <circle cx="39" cy="25" r="5" fill="#2D4739"/>
+          <circle cx="25" cy="39" r="5" fill="#7D9687"/>
+          <circle cx="39" cy="39" r="5" fill="#E5DFD5" stroke="#B86643" stroke-width="1.5"/>
+        </svg>`,
+      "car-lap-tray": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EFEAE1"/>
+          <path d="M13 24h38v19a4 4 0 01-4 4H17a4 4 0 01-4-4V24z" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75"/>
+          <path d="M13 24l5-6h28l5 6" fill="#EBF0EC" stroke="#2D4739" stroke-width="1.75" stroke-linejoin="round"/>
+          <circle cx="24" cy="35" r="4" fill="#B86643"/>
+          <rect x="33" y="31" width="11" height="8" rx="2" fill="#7D9687"/>
+        </svg>`,
+      "magnetic-tin": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#F6EAE4"/>
+          <rect x="16" y="14" width="32" height="36" rx="6" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75"/>
+          <path d="M22 39l7-10 6 7 4-5 5 8H22z" fill="#2D4739"/>
+          <circle cx="26" cy="23" r="3.5" fill="#B86643"/>
+        </svg>`,
+      "pull-string": `
+        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none">
+          <rect width="64" height="64" fill="#EBF0EC"/>
+          <path d="M24 14v36M32 12v40M40 16v32" stroke="#B86643" stroke-width="2" stroke-linecap="round"/>
+          <rect x="16" y="24" width="32" height="16" rx="8" fill="#FFFFFF" stroke="#2D4739" stroke-width="1.75"/>
+          <circle cx="24" cy="32" r="2.5" fill="#2D4739"/>
+          <circle cx="32" cy="32" r="2.5" fill="#B86643"/>
+          <circle cx="40" cy="32" r="2.5" fill="#7D9687"/>
+        </svg>`
+    };
+
+    // =========================================================================
     // STEP 2: CURATED TRAVEL GEAR DATASET
-    // Tip: Once you have SiteStripe, add `url: "https://amzn.to/..."` to any
-    // item below to link directly to the exact product listing.
+    // Add your own photo path in `image` (e.g., "images/water-wow.jpg") anytime.
+    // Leave `image: ""` to show the matching editorial illustration automatically.
     // =========================================================================
     const products = [
       {
         id: "water-wow",
-        title: "Melissa & Doug Water Wow! Activity Pad",
+        image: "",
+        title: "Melissa & Doug Water Wow! Pad",
         category: "Mess-Free Coloring",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
         editorsPick: true,
-        carryOnNote: "Fits in any diaper bag pocket",
-        why: "A refillable water brush reveals hidden colors on chunky spiral boards, then dries clear in 10 minutes for endless reuse—zero ink on tray tables or clothes.",
+        carryOnNote: "Fits in diaper bag",
+        why: "A refillable water brush reveals hidden colors on chunky spiral boards, then dries clear in 10 minutes for endless reuse—zero ink on tray tables.",
         query: "Melissa+Doug+Water+Wow+Reusable+Water+Reveal"
       },
       {
         id: "snack-spinner",
-        title: "GoBe Kids Spinning Snack Container",
+        image: "",
+        title: "GoBe Kids Snack Spinner",
         category: "Snack & Play",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
         editorsPick: true,
-        carryOnNote: "5 spill-resistant compartments",
-        why: "Turns puffs, berries, and pretzels into a push-button novelty game. Easily buys 25 quiet minutes during boarding or tarmac delays without crumbs everywhere.",
+        carryOnNote: "5 spill-proof slots",
+        why: "Turns puffs, berries, and pretzels into a push-button novelty game. Easily buys 25 quiet minutes during boarding or tarmac delays.",
         query: "GoBe+Kids+Snack+Spinner+Container"
       },
       {
         id: "suction-spinners",
-        title: "Silicone Suction Cup Window Spinners",
+        image: "",
+        title: "Silicone Window Spinners",
         category: "Takeoff Distraction",
         age: ["1-2"],
         mode: ["plane", "car"],
         editorsPick: true,
-        carryOnNote: "Sticks to windows & trays",
-        why: "Soft, food-grade silicone spinners that suction straight to airplane windows or car glass. A lifesaver when 1-year-olds have to stay buckled during takeoff.",
+        carryOnNote: "Sticks to glass & trays",
+        why: "Soft, food-grade silicone spinners that suction straight to airplane windows or car glass—a lifesaver when 1-year-olds must stay buckled.",
         query: "Silicone+Suction+Cup+Spinner+Toys+Toddler+Travel"
       },
       {
         id: "lcd-doodle",
-        title: "8.5-Inch LCD Writing & Doodle Tablet",
+        image: "",
+        title: "8.5-Inch LCD Doodle Tablet",
         category: "Ultra-Thin Drawing",
         age: ["3-5"],
         mode: ["plane", "car"],
         editorsPick: true,
-        carryOnNote: "Under 4 oz · Attached stylus",
-        why: "Wafer-thin drawing pad with a lock switch and one-tap erase button. Replaces a bulky coloring book and a dozen rolling crayons in one sleek sleeve.",
+        carryOnNote: "Under 4 oz · Stylus",
+        why: "Wafer-thin drawing pad with a lock switch and one-tap erase button. Replaces bulky coloring books and rolling crayons in one sleek sleeve.",
         query: "LCD+Writing+Tablet+Kids+8.5+Inch+Travel"
       },
       {
         id: "felt-busy-board",
-        title: "Montessori Felt & Buckle Quiet Book",
+        image: "",
+        title: "Montessori Felt Quiet Book",
         category: "Quiet Fine Motor",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
         editorsPick: false,
         carryOnNote: "Soft felt · Zero clatter",
-        why: "Zippers, snaps, and buckles built into a lightweight foldable felt tote. Unlike wooden boards, it makes zero noise when dropped on an airplane floor.",
+        why: "Zippers, snaps, and buckles built into a lightweight foldable felt tote. Unlike wooden boards, it makes zero noise when dropped on a plane.",
         query: "Montessori+Felt+Busy+Board+Toddler+Travel"
       },
       {
         id: "puffy-stickers",
-        title: "Reusable Puffy Sticker Play Folder",
+        image: "",
+        title: "Reusable Puffy Sticker Folder",
         category: "Imaginative Play",
         age: ["3-5"],
         mode: ["plane", "car"],
@@ -304,18 +454,20 @@
       },
       {
         id: "magnetic-tangram",
-        title: "Magnetic Travel Tangram Puzzle Book",
+        image: "",
+        title: "Magnetic Tangram Puzzle Book",
         category: "No Lost Pieces",
         age: ["3-5"],
         mode: ["plane", "car"],
         editorsPick: false,
-        carryOnNote: "Strong magnetic backing",
+        carryOnNote: "Strong magnets",
         why: "Geometric puzzle pieces stay firmly anchored to the fold-out board even through bumpy turbulence or winding highway exits.",
         query: "Magnetic+Travel+Tangram+Puzzle+Book+Kids"
       },
       {
         id: "indestructibles",
-        title: "Indestructibles Rip-Proof Toddler Books",
+        image: "",
+        title: "Indestructibles Toddler Books",
         category: "Lightweight Reading",
         age: ["1-2"],
         mode: ["plane", "car"],
@@ -326,7 +478,8 @@
       },
       {
         id: "color-wonder",
-        title: "Crayola Color Wonder Mess-Free Kit",
+        image: "",
+        title: "Crayola Color Wonder Travel Kit",
         category: "Zero-Stain Art",
         age: ["3-5"],
         mode: ["plane", "car"],
@@ -337,7 +490,8 @@
       },
       {
         id: "wikki-stix",
-        title: "Wikki Stix Traveler Sculpting Set",
+        image: "",
+        title: "Wikki Stix Traveler Set",
         category: "Tactile Building",
         age: ["3-5"],
         mode: ["plane", "car"],
@@ -348,29 +502,32 @@
       },
       {
         id: "buckle-buster",
-        title: "Buckle Toy 'Buster' Plush Square",
+        image: "",
+        title: "Buckle Toy 'Buster' Square",
         category: "Clip-On Comfort",
         age: ["1-2"],
         mode: ["plane", "car"],
         editorsPick: false,
-        carryOnNote: "Clips to stroller or bag",
+        carryOnNote: "Clips to stroller",
         why: "A soft sensory pillow with six color-coded child buckles and a hidden zipper pocket—doubles as a cozy nap pillow in a car seat.",
         query: "Buckle+Toy+Buster+Square+Toddler"
       },
       {
         id: "mini-magna-doodle",
-        title: "Mini Magnetic Drawing Board (Tethered)",
+        image: "",
+        title: "Mini Magnetic Drawing Board",
         category: "Pocket Sketch",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
         editorsPick: false,
-        carryOnNote: "String-attached pen",
-        why: "Classic magnetic sketch pad scaled down for toddler laps, with a tethered stylus so you never have to crawl under seats mid-flight.",
+        carryOnNote: "Tethered stylus",
+        why: "Classic magnetic sketch pad scaled down for toddler laps, with a string-attached pen so you never have to crawl under seats mid-flight.",
         query: "Mini+Magnetic+Drawing+Board+Travel+Kids"
       },
       {
         id: "silent-pop-it",
-        title: "Silicone Dimpl & Sensory Pop Board",
+        image: "",
+        title: "Dimpl & Silicone Pop Board",
         category: "Calming Sensory",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
@@ -381,35 +538,38 @@
       },
       {
         id: "car-lap-tray",
-        title: "Structured Travel Lap Tray for Car Seats",
+        image: "",
+        title: "Structured Car Seat Lap Tray",
         category: "Road Trip Setup",
         age: ["3-5"],
         mode: ["car"],
         editorsPick: false,
-        carryOnNote: "Raised spill-guard walls",
-        why: "Turns any car seat into a flat play and snack desk with side pockets for markers and raised edges that stop toys from tumbling to the floor.",
+        carryOnNote: "Spill-guard walls",
+        why: "Turns any car seat into a flat play and snack desk with side pockets for markers and raised edges that stop toys from tumbling down.",
         query: "Kids+Travel+Tray+Car+Seat+Lap+Desk"
       },
       {
         id: "magnetic-tin",
-        title: "Magnetic Dress-Up & Scene Play Tin",
+        image: "",
+        title: "Magnetic Scene Play Tin",
         category: "Self-Contained",
         age: ["3-5"],
         mode: ["plane", "car"],
         editorsPick: false,
-        carryOnNote: "Tin doubles as play board",
+        carryOnNote: "Tin is the play board",
         why: "Illustrated story scenes with magnetic characters tucked inside a slim metal case that snaps shut in two seconds when it’s time to deplane.",
         query: "Petit+Collage+Magnetic+Play+Tin+Travel+Kids"
       },
       {
         id: "pull-string",
-        title: "Montessori Silicone Pull-String Toy",
+        image: "",
+        title: "Silicone Pull-String Toy",
         category: "Tactile Motor",
         age: ["1-2"],
         mode: ["plane", "car"],
         editorsPick: false,
         carryOnNote: "Quiet resistance cords",
-        why: "Textured food-grade silicone cords pull back and forth with gentle vibration and resistance—keeps curious 1-year-olds focused in tight spaces.",
+        why: "Textured food-grade silicone cords pull back and forth with gentle resistance—keeps curious 1-year-olds focused in tight spaces.",
         query: "Montessori+Pull+String+Activity+Toy+Toddler"
       }
     ];
@@ -450,11 +610,7 @@
         savedPill.classList.add("hidden");
       }
 
-      if (savedIds.length > 0) {
-        copyBtn.classList.remove("hidden");
-      } else {
-        copyBtn.classList.add("hidden");
-      }
+      copyBtn.classList.toggle("hidden", savedIds.length === 0);
     }
 
     function toggleSave(id) {
@@ -465,6 +621,29 @@
       }
       persistSaved();
       renderProducts();
+    }
+
+    function renderThumb(p) {
+      const fallbackSvg = itemArt[p.id] || itemArt["water-wow"];
+      if (p.image) {
+        return `
+          <div class="w-16 h-16 rounded-xl overflow-hidden border border-stoneBorder bg-oat shrink-0 relative">
+            <img
+              src="${p.image}"
+              alt="${p.title}"
+              loading="lazy"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <div style="display:none;" class="w-full h-full">${fallbackSvg}</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="w-16 h-16 rounded-xl overflow-hidden border border-stoneBorder shrink-0" aria-hidden="true">
+          ${fallbackSvg}
+        </div>
+      `;
     }
 
     function renderProducts() {
@@ -502,61 +681,61 @@
       grid.innerHTML = filtered.map(p => {
         const amazonUrl = p.url ? p.url : `https://www.amazon.com/s?k=${p.query}&tag=${AFFILIATE_TAG}`;
         const isSaved = savedIds.includes(p.id);
-        const modeText = p.mode.length === 2 ? "Flights & Road Trips" : (p.mode[0] === "plane" ? "Flights" : "Road Trips");
+        const modeText = p.mode.length === 2 ? "Flights & Car" : (p.mode[0] === "plane" ? "Flights" : "Road Trips");
         const ageText = p.age.length === 2 ? "Ages 1–5" : `Ages ${p.age[0]}`;
 
         return `
-          <article class="group bg-white rounded-2xl border border-stoneBorder p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(28,27,25,0.06)]">
+          <article class="group bg-white rounded-2xl border border-stoneBorder p-5 flex flex-col justify-between transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(28,27,25,0.06)]">
             <div>
-              <!-- Card Top Row -->
-              <div class="flex items-start justify-between gap-3 mb-4">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-sage bg-sage-soft px-2.5 py-1 rounded-full">
+              <!-- Card Top Row: Badges + Save -->
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.13em] text-sage bg-sage-soft px-2.5 py-0.5 rounded-full">
                     ${p.category}
                   </span>
-                  ${p.editorsPick ? `<span class="text-[10px] font-bold uppercase tracking-[0.12em] text-clay bg-clay-soft px-2.5 py-1 rounded-full">Parent Favorite</span>` : ""}
+                  ${p.editorsPick ? `<span class="text-[10px] font-bold uppercase tracking-[0.11em] text-clay bg-clay-soft px-2 py-0.5 rounded-full">Favorite</span>` : ""}
                 </div>
                 <button
                   type="button"
                   onclick="toggleSave('${p.id}')"
                   aria-label="${isSaved ? 'Remove from packing list' : 'Save to packing list'}"
-                  class="w-8 h-8 rounded-full flex items-center justify-center border transition shrink-0 ${isSaved ? 'bg-clay-soft border-clay/30 text-clay' : 'bg-oat/60 border-stoneBorder text-muted hover:text-ink hover:border-ink/30'}"
+                  class="w-7 h-7 rounded-full flex items-center justify-center border transition shrink-0 ${isSaved ? 'bg-clay-soft border-clay/30 text-clay' : 'bg-oat/60 border-stoneBorder text-muted hover:text-ink hover:border-ink/30'}"
                 >
-                  <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                   </svg>
                 </button>
               </div>
 
-              <!-- Title & Meta -->
-              <h2 class="font-serif text-xl font-medium text-ink leading-snug mb-2 group-hover:text-sage transition">
-                ${p.title}
-              </h2>
-
-              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted mb-4">
-                <span class="font-medium text-ink/80">${ageText}</span>
-                <span class="text-stoneBorder">&bull;</span>
-                <span>${modeText}</span>
-                <span class="text-stoneBorder">&bull;</span>
-                <span class="italic">${p.carryOnNote}</span>
+              <!-- Compact Square Thumbnail + Title/Meta Row (Zero extra vertical height) -->
+              <div class="flex items-start gap-3.5 mb-3.5">
+                ${renderThumb(p)}
+                <div class="min-w-0 flex-1">
+                  <h2 class="font-serif text-[19px] font-medium text-ink leading-snug mb-1 group-hover:text-sage transition">
+                    ${p.title}
+                  </h2>
+                  <p class="text-[11px] text-muted leading-snug">
+                    <span class="font-semibold text-ink/80">${ageText}</span> · ${modeText} · <span class="italic">${p.carryOnNote}</span>
+                  </p>
+                </div>
               </div>
 
               <!-- Original Commentary -->
-              <p class="text-sm text-muted leading-relaxed mb-6">
+              <p class="text-[13px] text-muted leading-relaxed mb-4">
                 ${p.why}
               </p>
             </div>
 
             <!-- CTA Footer -->
-            <div class="pt-4 border-t border-stoneBorder/60">
+            <div class="pt-3.5 border-t border-stoneBorder/60">
               <a href="${amazonUrl}" target="_blank" rel="nofollow sponsored noopener"
-                 class="flex items-center justify-center gap-2 w-full bg-ink hover:bg-sage text-oat font-medium text-sm py-3 px-4 rounded-xl transition">
+                 class="flex items-center justify-center gap-2 w-full bg-ink hover:bg-sage text-oat font-medium text-xs sm:text-sm py-2.5 px-4 rounded-xl transition">
                 <span>Check Price on Amazon</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
                 </svg>
               </a>
-              <p class="text-center text-[11px] text-muted mt-2">
+              <p class="text-center text-[10px] text-muted mt-1.5">
                 Paid link · Earns a commission
               </p>
             </div>
