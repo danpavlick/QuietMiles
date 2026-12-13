@@ -68,7 +68,7 @@
   </nav>
 
   <!-- Editorial Hero -->
-  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-7 sm:pt-12 sm:pb-9">
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-9 pb-6 sm:pt-12 sm:pb-8">
     <div class="max-w-2xl">
       <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-2.5">
         The Screen-Free Travel Edit · Ages 1–5
@@ -94,6 +94,25 @@
 
   <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- Quick-Pick Kits Bar (One-Tap Curated Bundles) -->
+    <section aria-label="Quick-Pick Kits" class="mb-5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="kit-filters">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-muted shrink-0 mr-1">Quick Kits:</span>
+        <button data-kit="all" class="kit-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ink text-oat transition">
+          All 16 Picks
+        </button>
+        <button data-kit="flight-kit" class="kit-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition">
+          ✈️ 2-Hour Flight Kit (4)
+        </button>
+        <button data-kit="road-kit" class="kit-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition">
+          🚗 Road Trip Kit (4)
+        </button>
+        <button data-kit="under-2-kit" class="kit-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition">
+          👶 Under-2 Carry-On (4)
+        </button>
+      </div>
+    </section>
 
     <!-- Filter & Search Bar -->
     <section aria-label="Filter travel gear" class="bg-white rounded-2xl border border-stoneBorder p-4 sm:p-5 shadow-[0_2px_12px_rgba(28,27,25,0.03)] mb-7">
@@ -150,7 +169,7 @@
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
-            <span id="copy-list-text">Copy Packing List</span>
+            <span id="copy-list-text">Share Packing List</span>
           </button>
           <button id="reset-filters-btn" class="hidden text-muted hover:text-ink underline">Reset filters</button>
         </div>
@@ -226,9 +245,10 @@
 
   <script>
     // =========================================================================
-    // AMAZON ASSOCIATES STORE ID
+    // CONFIGURATION
     // =========================================================================
     const AFFILIATE_TAG = "quietmiles01-20";
+    const SITE_URL = "https://quietmiles.vercel.app/";
 
     // =========================================================================
     // BESPOKE EDITORIAL SVG ILLUSTRATIONS (Displayed until you add real photos)
@@ -377,7 +397,7 @@
     // =========================================================================
     // CURATED TRAVEL GEAR DATASET
     // Add your own photo path in `image` (e.g., "images/water-wow.jpg") anytime.
-    // Leave `image: ""` to show the matching editorial illustration automatically.
+    // Once you grab direct SiteStripe links, add `url: "https://amzn.to/..."`.
     // =========================================================================
     const products = [
       {
@@ -387,9 +407,11 @@
         category: "Mess-Free Coloring",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
+        kits: ["flight-kit"],
         editorsPick: true,
         carryOnNote: "Fits in diaper bag",
         why: "A refillable water brush reveals hidden colors on chunky spiral boards, then dries clear in 10 minutes for endless reuse—zero ink on tray tables.",
+        tip: "Pack the pen empty and fill it at a water fountain after TSA.",
         query: "Melissa+Doug+Water+Wow+Reusable+Water+Reveal"
       },
       {
@@ -399,9 +421,11 @@
         category: "Snack & Play",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
+        kits: ["flight-kit"],
         editorsPick: true,
         carryOnNote: "5 spill-proof slots",
         why: "Turns puffs, berries, and pretzels into a push-button novelty game. Easily buys 25 quiet minutes during boarding or tarmac delays.",
+        tip: "Best for dry snacks; skip sticky foods like yogurt melts.",
         query: "GoBe+Kids+Snack+Spinner+Container"
       },
       {
@@ -411,9 +435,11 @@
         category: "Takeoff Distraction",
         age: ["1-2"],
         mode: ["plane", "car"],
+        kits: ["flight-kit", "under-2-kit"],
         editorsPick: true,
         carryOnNote: "Sticks to glass & trays",
         why: "Soft, food-grade silicone spinners that suction straight to airplane windows or car glass—a lifesaver when 1-year-olds must stay buckled.",
+        tip: "Wipe the airplane window with a damp tissue first for max suction.",
         query: "Silicone+Suction+Cup+Spinner+Toys+Toddler+Travel"
       },
       {
@@ -423,9 +449,11 @@
         category: "Ultra-Thin Drawing",
         age: ["3-5"],
         mode: ["plane", "car"],
+        kits: ["flight-kit"],
         editorsPick: true,
         carryOnNote: "Under 4 oz · Stylus",
         why: "Wafer-thin drawing pad with a lock switch and one-tap erase button. Replaces bulky coloring books and rolling crayons in one sleek sleeve.",
+        tip: "Flip the back lock switch on so drawings don't vanish by accident.",
         query: "LCD+Writing+Tablet+Kids+8.5+Inch+Travel"
       },
       {
@@ -435,9 +463,11 @@
         category: "Quiet Fine Motor",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
+        kits: [],
         editorsPick: false,
         carryOnNote: "Soft felt · Zero clatter",
         why: "Zippers, snaps, and buckles built into a lightweight foldable felt tote. Unlike wooden boards, it makes zero noise when dropped on a plane.",
+        tip: "Double-check for tiny removable felt letters if your toddler still mouths toys.",
         query: "Montessori+Felt+Busy+Board+Toddler+Travel"
       },
       {
@@ -447,9 +477,11 @@
         category: "Imaginative Play",
         age: ["3-5"],
         mode: ["plane", "car"],
+        kits: ["road-kit"],
         editorsPick: false,
         carryOnNote: "Folds completely flat",
         why: "Opens like a slim cardstock book with 40+ thick, peel-and-reposition stickers that little fingers can manage independently without ripping.",
+        tip: "Stick a few onto the airplane window for an instant bonus activity.",
         query: "Melissa+Doug+Reusable+Puffy+Sticker+Play+Set"
       },
       {
@@ -459,9 +491,11 @@
         category: "No Lost Pieces",
         age: ["3-5"],
         mode: ["plane", "car"],
+        kits: ["road-kit"],
         editorsPick: false,
         carryOnNote: "Strong magnets",
         why: "Geometric puzzle pieces stay firmly anchored to the fold-out board even through bumpy turbulence or winding highway exits.",
+        tip: "Start with the easiest silhouette cards; harder ones need parent help.",
         query: "Magnetic+Travel+Tangram+Puzzle+Book+Kids"
       },
       {
@@ -471,9 +505,11 @@
         category: "Lightweight Reading",
         age: ["1-2"],
         mode: ["plane", "car"],
+        kits: ["under-2-kit"],
         editorsPick: false,
         carryOnNote: "Washable & paper-thin",
         why: "Chew-proof, tear-proof, and thinner than a magazine—you can pack five full storybooks in the exact space of one heavy board book.",
+        tip: "Toss them in the top rack of the dishwasher if they hit an airport floor.",
         query: "Indestructibles+Books+Set+Toddler"
       },
       {
@@ -483,9 +519,11 @@
         category: "Zero-Stain Art",
         age: ["3-5"],
         mode: ["plane", "car"],
+        kits: ["road-kit"],
         editorsPick: false,
         carryOnNote: "Clear ink markers",
         why: "Special clear markers only show color on the included travel pad—completely invisible on skin, car upholstery, and white shirts.",
+        tip: "Colors take 2–3 seconds to appear, so remind kids not to scrub the tip.",
         query: "Crayola+Color+Wonder+Mess+Free+Travel+Set"
       },
       {
@@ -495,9 +533,11 @@
         category: "Tactile Building",
         age: ["3-5"],
         mode: ["plane", "car"],
+        kits: [],
         editorsPick: false,
         carryOnNote: "Compact hard case",
         why: "Soft wax-coated yarn sticks that bend, twist, and stick together into 3D shapes with zero crumbs, drying out, or sticky residue.",
+        tip: "Keep out of direct dashboard sun in summer so the wax stays firm.",
         query: "Wikki+Stix+Traveler+Play+Set"
       },
       {
@@ -507,9 +547,11 @@
         category: "Clip-On Comfort",
         age: ["1-2"],
         mode: ["plane", "car"],
+        kits: ["under-2-kit"],
         editorsPick: false,
         carryOnNote: "Clips to stroller",
         why: "A soft sensory pillow with six color-coded child buckles and a hidden zipper pocket—doubles as a cozy nap pillow in a car seat.",
+        tip: "Tuck a surprise snack or mini car inside the zipper pocket before boarding.",
         query: "Buckle+Toy+Buster+Square+Toddler"
       },
       {
@@ -519,9 +561,11 @@
         category: "Pocket Sketch",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
+        kits: [],
         editorsPick: false,
         carryOnNote: "Tethered stylus",
         why: "Classic magnetic sketch pad scaled down for toddler laps, with a string-attached pen so you never have to crawl under seats mid-flight.",
+        tip: "Great for 18-month-olds who aren't quite ready for LCD tablets yet.",
         query: "Mini+Magnetic+Drawing+Board+Travel+Kids"
       },
       {
@@ -531,9 +575,11 @@
         category: "Calming Sensory",
         age: ["1-2", "3-5"],
         mode: ["plane", "car"],
+        kits: [],
         editorsPick: false,
         carryOnNote: "Dishwasher safe",
         why: "Smooth, muted-tone silicone bubbles that keep restless hands busy during waiting-room stretches without annoying nearby passengers.",
+        tip: "Clip it to your diaper bag strap with a silicone toy tether for security lines.",
         query: "Fat+Brain+Toys+Dimpl+Sensory+Toy+Toddler"
       },
       {
@@ -543,9 +589,11 @@
         category: "Road Trip Setup",
         age: ["3-5"],
         mode: ["car"],
+        kits: ["road-kit"],
         editorsPick: false,
         carryOnNote: "Spill-guard walls",
         why: "Turns any car seat into a flat play and snack desk with side pockets for markers and raised edges that stop toys from tumbling down.",
+        tip: "Skip for rear-facing infants; works best once kids are forward-facing.",
         query: "Kids+Travel+Tray+Car+Seat+Lap+Desk"
       },
       {
@@ -555,9 +603,11 @@
         category: "Self-Contained",
         age: ["3-5"],
         mode: ["plane", "car"],
+        kits: [],
         editorsPick: false,
         carryOnNote: "Tin is the play board",
         why: "Illustrated story scenes with magnetic characters tucked inside a slim metal case that snaps shut in two seconds when it’s time to deplane.",
+        tip: "Keep a small zip bag nearby if your kid likes dumping all magnets at once.",
         query: "Petit+Collage+Magnetic+Play+Tin+Travel+Kids"
       },
       {
@@ -567,14 +617,17 @@
         category: "Tactile Motor",
         age: ["1-2"],
         mode: ["plane", "car"],
+        kits: ["under-2-kit"],
         editorsPick: false,
         carryOnNote: "Quiet resistance cords",
         why: "Textured food-grade silicone cords pull back and forth with gentle resistance—keeps curious 1-year-olds focused in tight spaces.",
+        tip: "Hide it for a week before your trip so it feels brand-new on the plane.",
         query: "Montessori+Pull+String+Activity+Toy+Toddler"
       }
     ];
 
     // State
+    let currentKit = "all";
     let currentAge = "all";
     let currentMode = "all";
     let searchQuery = "";
@@ -623,26 +676,25 @@
       renderProducts();
     }
 
-    function renderThumb(p) {
+    function renderThumb(p, amazonUrl) {
       const fallbackSvg = itemArt[p.id] || itemArt["water-wow"];
-      if (p.image) {
-        return `
-          <div class="w-16 h-16 rounded-xl overflow-hidden border border-stoneBorder bg-oat shrink-0 relative">
-            <img
-              src="${p.image}"
-              alt="${p.title}"
-              loading="lazy"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            />
-            <div style="display:none;" class="w-full h-full">${fallbackSvg}</div>
-          </div>
-        `;
-      }
+      const inner = p.image
+        ? `<img
+            src="${p.image}"
+            alt="${p.title}"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-200"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <div style="display:none;" class="w-full h-full">${fallbackSvg}</div>`
+        : `<div class="w-full h-full group-hover:scale-105 transition duration-200" aria-hidden="true">${fallbackSvg}</div>`;
+
       return `
-        <div class="w-16 h-16 rounded-xl overflow-hidden border border-stoneBorder shrink-0" aria-hidden="true">
-          ${fallbackSvg}
-        </div>
+        <a href="${amazonUrl}" target="_blank" rel="nofollow sponsored noopener"
+           aria-label="View ${p.title} on Amazon"
+           class="block w-16 h-16 rounded-xl overflow-hidden border border-stoneBorder bg-oat shrink-0 relative">
+          ${inner}
+        </a>
       `;
     }
 
@@ -653,16 +705,17 @@
       const countEl = document.getElementById("item-count");
       const resetBtn = document.getElementById("reset-filters-btn");
 
-      const hasActiveFilters = currentAge !== "all" || currentMode !== "all" || searchQuery !== "" || showSavedOnly;
+      const hasActiveFilters = currentKit !== "all" || currentAge !== "all" || currentMode !== "all" || searchQuery !== "" || showSavedOnly;
       resetBtn.classList.toggle("hidden", !hasActiveFilters);
 
       const filtered = products.filter(p => {
+        const kitMatch = currentKit === "all" || p.kits.includes(currentKit);
         const ageMatch = currentAge === "all" || p.age.includes(currentAge);
         const modeMatch = currentMode === "all" || p.mode.includes(currentMode);
         const savedMatch = !showSavedOnly || savedIds.includes(p.id);
-        const text = `${p.title} ${p.category} ${p.why} ${p.carryOnNote}`.toLowerCase();
+        const text = `${p.title} ${p.category} ${p.why} ${p.tip} ${p.carryOnNote}`.toLowerCase();
         const searchMatch = !searchQuery || text.includes(searchQuery);
-        return ageMatch && modeMatch && savedMatch && searchMatch;
+        return kitMatch && ageMatch && modeMatch && savedMatch && searchMatch;
       });
 
       countEl.textContent = filtered.length;
@@ -707,12 +760,14 @@
                 </button>
               </div>
 
-              <!-- Compact Square Thumbnail + Title/Meta Row (Zero extra vertical height) -->
-              <div class="flex items-start gap-3.5 mb-3.5">
-                ${renderThumb(p)}
+              <!-- Compact Clickable Square Thumbnail + Clickable Title/Meta Row -->
+              <div class="flex items-start gap-3.5 mb-3">
+                ${renderThumb(p, amazonUrl)}
                 <div class="min-w-0 flex-1">
-                  <h2 class="font-serif text-[19px] font-medium text-ink leading-snug mb-1 group-hover:text-sage transition">
-                    ${p.title}
+                  <h2 class="font-serif text-[19px] font-medium text-ink leading-snug mb-1">
+                    <a href="${amazonUrl}" target="_blank" rel="nofollow sponsored noopener" class="hover:text-sage transition">
+                      ${p.title}
+                    </a>
                   </h2>
                   <p class="text-[11px] text-muted leading-snug">
                     <span class="font-semibold text-ink/80">${ageText}</span> · ${modeText} · <span class="italic">${p.carryOnNote}</span>
@@ -721,8 +776,13 @@
               </div>
 
               <!-- Original Commentary -->
-              <p class="text-[13px] text-muted leading-relaxed mb-4">
+              <p class="text-[13px] text-muted leading-relaxed mb-3">
                 ${p.why}
+              </p>
+
+              <!-- Honest 1-Line Parent Tip -->
+              <p class="text-[11.5px] text-ink/80 bg-oat/90 border border-stoneBorder/70 rounded-lg px-2.5 py-1.5 mb-4 leading-snug">
+                <strong class="font-semibold text-sage">Parent tip:</strong> ${p.tip}
               </p>
             </div>
 
@@ -744,12 +804,24 @@
       }).join("");
     }
 
+    function updateKitButtons() {
+      document.querySelectorAll(".kit-btn").forEach(b => {
+        const active = b.dataset.kit === currentKit;
+        b.className = active
+          ? "kit-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-ink text-oat transition"
+          : "kit-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-stoneBorder text-ink hover:border-sage/50 transition";
+      });
+    }
+
     function resetAllFilters() {
+      currentKit = "all";
       currentAge = "all";
       currentMode = "all";
       searchQuery = "";
       showSavedOnly = false;
       document.getElementById("search-input").value = "";
+
+      updateKitButtons();
 
       document.querySelectorAll(".age-btn").forEach(b => {
         const active = b.dataset.age === "all";
@@ -770,11 +842,30 @@
     }
 
     // Event Listeners
+    document.querySelectorAll(".kit-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentKit = btn.dataset.kit;
+        showSavedOnly = false;
+        // Clear age/mode conflicts when selecting a curated kit
+        if (currentKit !== "all") {
+          currentAge = "all";
+          currentMode = "all";
+          document.querySelectorAll(".age-btn").forEach(b => b.className = b.dataset.age === "all" ? "age-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition" : "age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition");
+          document.querySelectorAll(".mode-btn").forEach(b => b.className = b.dataset.mode === "all" ? "mode-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition" : "mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition");
+        }
+        updateKitButtons();
+        updateSavedUI();
+        renderProducts();
+      });
+    });
+
     document.querySelectorAll(".age-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".age-btn").forEach(b => b.className = "age-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition");
         btn.className = "age-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition";
         currentAge = btn.dataset.age;
+        currentKit = "all";
+        updateKitButtons();
         renderProducts();
       });
     });
@@ -784,6 +875,8 @@
         document.querySelectorAll(".mode-btn").forEach(b => b.className = "mode-btn px-3 py-1 rounded-full text-xs font-medium text-muted hover:text-ink transition");
         btn.className = "mode-btn px-3 py-1 rounded-full text-xs font-medium bg-sage text-white transition";
         currentMode = btn.dataset.mode;
+        currentKit = "all";
+        updateKitButtons();
         renderProducts();
       });
     });
@@ -810,12 +903,15 @@
 
     document.getElementById("copy-list-btn").addEventListener("click", async () => {
       const savedItems = products.filter(p => savedIds.includes(p.id));
-      const text = "QuietMiles Packing List:\n" + savedItems.map(p => `- ${p.title} (${p.carryOnNote})`).join("\n");
+      const text =
+        "QuietMiles Packing List:\n" +
+        savedItems.map(p => `- ${p.title} (${p.carryOnNote})`).join("\n") +
+        `\n\nBuilt on QuietMiles: ${SITE_URL}`;
       try {
         await navigator.clipboard.writeText(text);
         const label = document.getElementById("copy-list-text");
-        label.textContent = "Copied!";
-        setTimeout(() => { label.textContent = "Copy Packing List"; }, 2000);
+        label.textContent = "Copied with link!";
+        setTimeout(() => { label.textContent = "Share Packing List"; }, 2000);
       } catch (e) {}
     });
 
